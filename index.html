@@ -1492,5 +1492,64 @@ if(reduced) drawBg(0);
 requestAnimationFrame(tick);
 })();
 </script>
+<style>
+#sh-xmas{position:fixed;inset:0;z-index:9996;pointer-events:none;overflow:hidden;contain:strict}
+#sh-xmas[hidden],#sh-xmas-sled[hidden]{display:none!important}
+#sh-xmas-sled{position:absolute;left:0;top:0;width:144px;height:62px;padding:0;border:0;background:none;pointer-events:none;transform:translate(-200px,-100px);}
+#sh-xmas-sled svg{display:block;width:100%;height:100%;overflow:visible}
+#sh-xmas-sled:focus-visible{outline:2px solid gold;border-radius:8px}
+.sh-xmas-gift{position:absolute;left:0;top:0;font:24px/1 system-ui;pointer-events:none;animation:sh-xmas-drop 1.1s ease-out both}
+.sh-xmas-greeting{position:absolute;left:50%;top:26%;transform:translateX(-50%);white-space:nowrap;color:#fff4c4;background:#174632;border:1px solid #ffd060;border-radius:12px;padding:8px 14px;font:700 16px system-ui;animation:sh-xmas-fade 1.8s both}
+@keyframes sh-xmas-drop{from{transform:translate(var(--x),var(--y));opacity:1}to{transform:translate(calc(var(--x) + var(--dx)),calc(var(--y) + 70px)) rotate(25deg);opacity:0}}
+@keyframes sh-xmas-fade{0%,100%{opacity:0}15%,75%{opacity:1}}
+@media(max-width:720px),(pointer:coarse){#sh-xmas-sled{width:120px;height:52px}}
+</style>
+<div id="sh-xmas" hidden><div id="sh-xmas-sled" hidden aria-hidden="true"><svg viewBox="0 0 180 76" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g stroke="#45291b" stroke-width="2" stroke-linejoin="round"><path d="M8 40 Q2 30 12 30 L23 42 H66 L78 32 Q81 51 65 56 H23 Q12 53 8 40" fill="#b71931"/><path d="M13 57 Q15 66 27 66 H68 Q79 66 82 57 M28 56 V65 M62 55 V65" fill="none" stroke="#f6ca62" stroke-width="4"/><path d="M12 37 Q7 15 26 15 Q43 15 43 39" fill="#268b57"/><path d="M35 42 Q29 23 48 22 Q65 23 64 43" fill="#dc2038"/><circle cx="49" cy="19" r="11" fill="#f4c39d"/><path d="M39 19 Q40 40 56 31 L61 21 Q51 28 39 19" fill="#fff" stroke="none"/><path d="M36 17 Q38 1 55 6 L65 13 L58 16" fill="#d71e36"/><path d="M36 17 L59 17" stroke="#fff" stroke-width="5"/><circle cx="65" cy="13" r="4" fill="#fff" stroke="none"/><circle cx="54" cy="19" r="1.5" fill="#302018" stroke="none"/><path d="M58 31 Q68 27 75 36 L68 40" fill="#dc2038"/><path d="M70 36 Q105 53 139 33" fill="none" stroke="#e9b65b"/><g id="sh-xmas-deer"><ellipse cx="125" cy="39" rx="19" ry="10" fill="#a96b3d"/><path d="M137 39 L143 22 L153 25 L150 42" fill="#a96b3d"/><ellipse cx="151" cy="23" rx="12" ry="7" fill="#bd8550"/><path d="M145 18 L140 8 L143 2 M140 8 L134 6 M152 17 L155 7 L161 4 M155 7 L151 2 M114 45 L104 58 L111 58 M125 47 L134 58 L140 57 M140 44 L151 50 L157 48" fill="none" stroke-linecap="round" stroke-width="3"/><path d="M108 35 L100 29" stroke-width="4"/><path d="M141 32 L152 35" stroke="#d92138" stroke-width="4"/><circle cx="163" cy="24" r="4" fill="#ef344b"/><circle cx="153" cy="21" r="1.6" fill="#23180f" stroke="none"/></g></g><path d="M4 13 L6 18 L11 20 L6 22 L4 27 L2 22 L-3 20 L2 18Z" fill="#ffd060"/></svg></div></div>
+<script>
+(()=>{'use strict';
+const layer=document.getElementById('sh-xmas'), sled=document.getElementById('sh-xmas-sled'), root=document.documentElement;
+const mq=matchMedia('(prefers-reduced-motion: reduce)'), fine=matchMedia('(hover:hover) and (pointer:fine)');
+let timer=0, frame=0, idle=0, active=false, mode='', x=-180,y=0,tx=0,ty=0,last=0, start=0, facing=1, giftTimer=0, giftNodes=[], moving=false;
+const season=()=>{const d=new Date();return (d.getMonth()===11&&d.getDate()>=19)||(d.getMonth()===0&&d.getDate()<=6);};
+const allowed=()=>season()&&!document.hidden&&!mq.matches&&document.getElementById('motionBtn')?.getAttribute('aria-pressed')==='true';
+function clearGifts(){clearTimeout(giftTimer);giftNodes.forEach(n=>n.remove());giftNodes=[];}
+function stop(){clearTimeout(timer);clearTimeout(idle);cancelAnimationFrame(frame);timer=frame=idle=0;moving=false;sled.hidden=true;clearGifts();}
+function sync(){const next=allowed(), m=fine.matches?'mouse':'touch';if(next===active&&m===mode)return;stop();active=next;mode=m;layer.hidden=!active;if(active&&mode==='touch')schedule(4500);}
+function schedule(ms=35000){clearTimeout(timer);if(active&&mode==='touch')timer=setTimeout(fly,ms);}
+function paint(){sled.style.transform=`translate3d(${Math.round(x)}px,${Math.round(y)}px,0) scaleX(${facing})`;}
+function fly(){if(!allowed())return;start=performance.now();last=0;facing=1;x=-150;y=Math.max(90,Math.min(innerHeight-70,innerHeight*.28));sled.hidden=false;moving=true;frame=requestAnimationFrame(step);}
+function step(t){frame=0;if(!active||!moving)return;if(t-last>=33){last=t;if(mode==='touch'){const p=Math.min(1,(t-start)/6500);x=-150+(innerWidth+170)*p;if(p===1){sled.hidden=true;moving=false;schedule(35000);return;}}else{const dx=tx-x,dy=ty-y;if(Math.abs(dx)>3)facing=dx>0?1:-1;x+=dx*.18;y+=dy*.18;if(Math.abs(dx)+Math.abs(dy)<2){moving=false;paint();return;}}paint();}frame=requestAnimationFrame(step);}
+function pointer(e){if(!active||mode!=='mouse'||e.pointerType!=='mouse')return;if(e.target.closest?.('a,button,input,select,textarea,summary,video')){sled.hidden=true;moving=false;cancelAnimationFrame(frame);frame=0;return;}tx=Math.max(0,Math.min(innerWidth-144,e.clientX-160));ty=Math.max(0,Math.min(innerHeight-62,e.clientY+24));if(sled.hidden){x=tx;y=ty;sled.hidden=false;paint();}clearTimeout(idle);idle=setTimeout(()=>{sled.hidden=true;moving=false;cancelAnimationFrame(frame);frame=0;},1800);if(!moving){moving=true;last=0;frame=requestAnimationFrame(step);}}
+// Observe taps without capturing them: native links, scroll and controls retain priority.
+function tap(e){if(!active||sled.hidden||e.target.closest?.('a,button,input,select,textarea,summary,video,[role="button"]'))return;const r=sled.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return;clearGifts();for(let i=0;i<4;i++){const n=document.createElement('span');n.className='sh-xmas-gift';n.textContent=i%2?'✦':'🎁';n.setAttribute('aria-hidden','true');n.style.setProperty('--x',`${r.left+r.width/2}px`);n.style.setProperty('--y',`${r.top+r.height/2}px`);n.style.setProperty('--dx',`${(i-1.5)*26}px`);layer.append(n);giftNodes.push(n);}const n=document.createElement('div');n.className='sh-xmas-greeting';n.textContent=root.lang==='en'?'Merry Christmas!':'Buon Natale!';layer.append(n);giftNodes.push(n);giftTimer=setTimeout(clearGifts,1900);}
+const motion=document.getElementById('motionBtn');if(!motion)return;new MutationObserver(sync).observe(motion,{attributes:true,attributeFilter:['aria-pressed']});document.addEventListener('visibilitychange',sync);document.addEventListener('pointermove',pointer,{passive:true});document.addEventListener('click',tap,{passive:true});for(const q of [mq,fine]){if(q.addEventListener)q.addEventListener('change',sync);else q.addListener(sync);}window.addEventListener('pagehide',()=>{active=false;stop();layer.hidden=true;});window.addEventListener('pageshow',sync);sync();
+})();
+</script>
+<style>
+#sh-tree-show{position:fixed;z-index:9995;left:50%;top:50%;width:min(230px,65vw);pointer-events:none;text-align:center;contain:layout style;}
+#sh-tree-show[hidden]{display:none!important}
+#sh-tree-show svg{display:block;width:75%;height:auto;margin:auto;overflow:visible}
+#sh-tree-message{display:inline-block;white-space:nowrap;color:#ffe08a;background:#123d2b;border:1px solid #ffd060;border-radius:12px;padding:8px 12px;font:700 clamp(14px,4vw,20px)/1.3 system-ui;text-shadow:0 1px 2px #000;opacity:0}
+</style>
+<div id="sh-tree-show" hidden aria-hidden="true"><svg viewBox="0 0 160 185" xmlns="http://www.w3.org/2000/svg"><path d="M72 145h16v31H72z" fill="#8b5030" stroke="#482b1b" stroke-width="2"/><g stroke="#103f29" stroke-width="2" stroke-linejoin="round"><path d="M80 20 24 99h26L10 150q70 22 140 0l-40-51h26Z" fill="#147544"/><path d="M80 20 40 77h20L25 123q55 18 110 0L100 77h20Z" fill="#209957"/><path d="M80 20 49 64q31 12 62 0Z" fill="#36b76a"/></g><path d="M38 85Q80 108 122 85M26 124Q80 148 134 124" fill="none" stroke="#f9ce65" stroke-width="3" stroke-linecap="round"/><g class="sh-tree-lights" stroke="#fff0c1" stroke-width="1.5"><circle cx="80" cy="48" r="5" fill="#ffca45"/><circle cx="61" cy="76" r="6" fill="#ef4053"/><circle cx="99" cy="80" r="6" fill="#69cfff"/><circle cx="48" cy="113" r="6" fill="#f7cb55"/><circle cx="82" cy="103" r="6" fill="#f08acb"/><circle cx="113" cy="115" r="6" fill="#ef4053"/><circle cx="66" cy="142" r="6" fill="#69cfff"/><circle cx="99" cy="144" r="6" fill="#ffca45"/><path d="m80 1 5 12 13 1-10 9 3 13-11-7-11 7 3-13-10-9 13-1Z" fill="#ffd060"/></g><g stroke="#733e28" stroke-width="1.5"><rect x="33" y="157" width="27" height="22" rx="2" fill="#d92e47"/><path d="M46 157v22M33 166h27" stroke="#ffd060" stroke-width="4"/><rect x="99" y="160" width="27" height="19" rx="2" fill="#416fca"/><path d="M112 160v19M99 168h27" stroke="#ffd060" stroke-width="4"/></g></svg><div id="sh-tree-message"></div></div>
+<script>
+(()=>{'use strict';
+const tree=document.getElementById('sh-tree-show'),msg=document.getElementById('sh-tree-message'),lights=tree.querySelector('.sh-tree-lights'),root=document.documentElement,motion=document.getElementById('motionBtn'),mq=matchMedia('(prefers-reduced-motion: reduce)');
+if(!motion||!tree.animate)return;
+let timer=0,active=false,animations=[];
+const season=()=>{const d=new Date();return(d.getMonth()===11&&d.getDate()>=19)||(d.getMonth()===0&&d.getDate()<=6);};
+const allowed=()=>season()&&!document.hidden&&!mq.matches&&motion.getAttribute('aria-pressed')==='true';
+function text(){msg.textContent=root.lang==='en'?"Season’s Greetings by Carmniell":"Auguri by Carmniell";}
+function clear(){clearTimeout(timer);timer=0;animations.forEach(a=>a.cancel());animations=[];tree.hidden=true;}
+function schedule(ms){clearTimeout(timer);if(active)timer=setTimeout(show,ms);}
+function show(){if(!allowed()){sync();return;}clear();text();tree.hidden=false;
+const center='translate(-50%,-50%) rotate(0deg)';
+const a=tree.animate([{transform:'translate(calc(-50% - 75vw),-50%) rotate(-7deg)',opacity:0,offset:0},{transform:'translate(calc(-50% - 35vw),-50%) rotate(5deg)',opacity:1,offset:.12},{transform:center,opacity:1,offset:.25},{transform:center,opacity:1,offset:.75},{transform:'translate(calc(-50% + 35vw),-50%) rotate(-5deg)',opacity:1,offset:.88},{transform:'translate(calc(-50% + 75vw),-50%) rotate(7deg)',opacity:0,offset:1}],{duration:8000,fill:'both',easing:'linear'});
+animations=[a,msg.animate([{opacity:0,offset:0},{opacity:0,offset:.25},{opacity:1,offset:.31},{opacity:1,offset:.70},{opacity:0,offset:.75},{opacity:0,offset:1}],{duration:8000,fill:'both'}),lights.animate([{opacity:.55,offset:0},{opacity:.55,offset:.25},{opacity:1,offset:.32},{opacity:.65,offset:.43},{opacity:1,offset:.54},{opacity:.65,offset:.65},{opacity:1,offset:.75},{opacity:1,offset:1}],{duration:8000,fill:'both'})];
+a.onfinish=()=>{clear();schedule(112000);};}
+function sync(){const next=allowed();if(next===active)return;active=next;clear();if(active)schedule(15000);}
+new MutationObserver(sync).observe(motion,{attributes:true,attributeFilter:['aria-pressed']});new MutationObserver(text).observe(root,{attributes:true,attributeFilter:['lang']});document.addEventListener('visibilitychange',sync);if(mq.addEventListener)mq.addEventListener('change',sync);else mq.addListener(sync);window.addEventListener('pagehide',()=>{active=false;clear();});window.addEventListener('pageshow',sync);sync();
+})();
+</script>
 </body>
 </html>
