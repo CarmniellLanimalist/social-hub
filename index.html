@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SOCIAL-HUB – Tutti i tuoi social in un posto solo (app gratuita per Windows)</title>
-<meta name="description" content="SOCIAL-HUB è un'app gratuita per Windows che riunisce 18 social in una sola finestra: account multipli, temi grafici, PIN e calendario dei post.">
+<title>SOCIAL-HUB – Tutti i tuoi social e servizi di streaming/intrattenimento in un posto solo (app gratuita per Windows)</title>
+<meta name="description" content="SOCIAL-HUB è un'app gratuita per Windows che riunisce 18 servizi di social, messaggi, community, streaming e gaming in una sola finestra.">
 <link rel="canonical" href="https://carmnielllanimalist.github.io/social-hub/">
 <meta name="theme-color" content="#0A1034">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%95%B9%EF%B8%8F%3C/text%3E%3C/svg%3E">
@@ -444,12 +444,34 @@ html[data-theme="gameboy"] .mock-side .m2.sel{background:rgba(155,188,15,.3);bor
 /* Video dimostrativi: confronto responsive, riproduzione manuale. */
 .demo-section{margin:35px auto;max-width:1000px;text-align:center}
 .demo-section .lead{margin:0 auto 20px}
-.demo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .demo-card{min-width:0;padding:16px}
 .demo-card h4{font-family:var(--fd);font-size:1rem;margin:0 0 12px;color:var(--text)}
 .demo-card video{width:100%;aspect-ratio:16/9;object-fit:contain;display:block;margin:0 auto 12px;border-radius:var(--rad);background:#000;border:1px solid var(--line);box-shadow:0 0 15px var(--glow)}
 .demo-card a{display:inline-block;overflow-wrap:anywhere}
-@media(max-width:720px){.demo-grid{grid-template-columns:1fr}}
+.demo-card [hidden]{display:none!important}
+/* Anteprima responsive 0.9.7: nessuna immagine di sfondo fissa. */
+.mock{grid-template-columns:clamp(116px,16%,168px) minmax(0,1fr);grid-template-rows:34px minmax(0,1fr);min-height:0;aspect-ratio:1280/800;max-height:720px}
+.mock-titlebar{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding:0 9px;background:var(--sidebar);color:var(--side-fg);border-bottom:1px solid var(--side-border);font-size:.77rem;min-width:0}
+.mock-window-name{display:flex;align-items:center;gap:6px;min-width:0}
+.mock-window-name img{width:18px;height:18px;object-fit:contain}
+.mock-window-controls{display:flex;align-items:center;gap:20px;padding-right:4px;font-size:1rem}
+.mock-side{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:6px;padding:8px;overflow:hidden}
+.mock-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+.mock-categories button{min-width:0;color:var(--side-fg);background:transparent;border:1px solid var(--side-border);border-radius:min(var(--rad),8px);padding:4px 1px;font:600 clamp(.52rem,1vw,.72rem)/1.2 system-ui,sans-serif;cursor:pointer;overflow-wrap:anywhere}
+.mock-categories button[aria-pressed="true"]{background:var(--side-hover);border-color:var(--a2);box-shadow:inset 0 0 0 1px var(--a2)}
+.mock-categories button:focus-visible{outline:2px solid var(--side-fg);outline-offset:-3px}
+.mock-icon-scroll{min-height:0;overflow-y:auto;scrollbar-color:var(--scroll-thumb) var(--scroll-track);scrollbar-width:thin}
+.mock-icons{gap:4px}
+.mock-icons .m2{padding:3px;border:0;border-radius:var(--rad)}
+.mock-icons .m2 img{width:clamp(24px,3vw,38px);height:clamp(24px,3vw,38px);object-fit:contain}
+.mock-btns{margin-top:0;gap:3px}
+.mock-btns span{padding:4px 0;border-radius:min(var(--rad),8px);font:600 .85rem/1.1 system-ui,sans-serif}
+.mock-logo{margin-top:0;max-height:72px;object-fit:cover}
+.mock-main{min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:clamp(12px,4vw,36px);background:linear-gradient(145deg,var(--bg1),var(--bg2))}
+.mock-title{margin:0 0 12px;font-size:clamp(1.05rem,4vw,2.7rem);overflow-wrap:anywhere;line-height:1.15;color:var(--text)}
+.mock-sub{font-size:clamp(.65rem,1.8vw,1.1rem);max-width:640px;overflow-wrap:anywhere;color:var(--text)}
+@media(max-width:720px){.mock{grid-template-columns:clamp(100px,29%,126px) minmax(0,1fr);grid-template-rows:30px minmax(0,1fr);aspect-ratio:auto;min-height:400px}.mock-side{padding:5px;gap:4px}.mock-logo{max-height:50px}.mock-window-controls{gap:12px}.mock-icons .m2 img{width:27px;height:27px}.mock-categories button{font-size:.55rem;padding:5px 0}.mock-main{padding:10px}}
+
   a[aria-disabled="true"] { opacity:.62;cursor:not-allowed;pointer-events:none; }
 </style>
 <noscript><style>.reveal{opacity:1;transform:none} #boot{display:none}</style></noscript>
@@ -491,25 +513,16 @@ html[data-theme="gameboy"] .mock-side .m2.sel{background:rgba(155,188,15,.3);bor
   <section class="hero">
     <div class="press">▶ PRESS START</div>
     <h1>SOCIAL-HUB</h1>
-    <div class="tagline" id="tagline" aria-label="Tutti i tuoi social, in un posto solo."></div>
-    <p class="intro" data-i="intro">
-      L'app gratuita per Windows che riunisce <b>Facebook, Instagram, WhatsApp, Telegram, TikTok</b> e altri 13 social
-      in una sola finestra. Twitch è temporaneamente non disponibile. Con account multipli, 10 temi grafici, blocco con PIN e calendario dei post.
-    </p>
+    <div class="tagline" id="tagline" aria-label="Tutti i tuoi social e servizi di streaming/intrattenimento in un posto solo."></div>
+    <p class="intro" data-i="intro">L’app gratuita per Windows che riunisce <b>18 servizi</b> di social, messaggi, community, streaming e gaming in una sola finestra. Con account multipli, 10 temi grafici, blocco con PIN e calendario dei post.</p>
 
     <p class="meta" style="font-size:clamp(16px,2.4vw,20px);font-weight:700;max-width:760px;margin:12px auto" data-i="project_motto">SOCIAL-HUB si adatta alle persone, non chiede alle persone di adattarsi a SOCIAL-HUB.</p>
-    <div class="newbadge" data-i="badge">0.9.4 · RIPRISTINO DEL SERVIZIO — TWITCH TEMPORANEAMENTE DISABILITATO</div>
-    <div class="card note" style="max-width:760px;margin:20px auto;text-align:left">
-      <h2 style="font-size:1.35rem" data-i="tw_title">Comunicazione ufficiale: Twitch</h2>
-      <p data-i="tw_body">L'integrazione di Twitch rimane visibile, ma è temporaneamente disabilitata. Non è stato accertato alcun collegamento tra SOCIAL-HUB e problemi relativi agli account degli utenti. La decisione è precauzionale, in attesa di una revisione delle integrazioni video e streaming prevista per SOCIAL-HUB 1.0.0. In questa versione Twitch non viene aperto dall'app e le sue notifiche non sono gestite da SOCIAL-HUB.</p>
-      <p data-i="tw_future">L'eventuale riattivazione sarà valutata dopo le verifiche e il collaudo; non è prevista una data certa. Per utilizzare Twitch, accedi direttamente al sito o al client ufficiale.</p>
-      <p><a href="comunicazione-servizio.html" data-i="tw_archive">Leggi la comunicazione precedente sulla sospensione dei download</a></p>
-    </div>
-    <p class="meta" id="releaseStatus" data-i="release_status" role="status">Versione 0.9.4: download dell’installer e codice SHA-256 per verificarne l’integrità.</p>
+    <div class="newbadge" data-i="badge">0.9.7 · 19 DICEMBRE 2026</div>
+    <p class="meta" id="releaseStatus" data-i="release_status" role="status">Versione 0.9.7: download da GitHub o SourceForge. SHA-256 per verificare l’integrità dell’installer.</p>
     <div class="dlwrap">
-      <a class="dl" id="dl" href="https://github.com/CarmniellLanimalist/social-hub/releases/download/0.9.4/SocialHubApp-win-Setup.exe" rel="noopener">
+      <a class="dl" id="dl" href="https://github.com/CarmniellLanimalist/social-hub/releases/download/0.9.7/SocialHubApp-win-Setup.exe" rel="noopener">
         <span class="dl-main"><span class="dl-arrow" aria-hidden="true">⬇</span> <span data-i="dl_main">SCARICA SOCIAL-HUB</span></span>
-        <small data-i="dl_small">GRATIS · WINDOWS 10/11 · V0.9.4</small>
+        <small data-i="dl_small">GRATIS · WINDOWS 10/11 · V0.9.7</small>
       </a>
     </div>
     <div class="sharewrap">
@@ -520,7 +533,7 @@ html[data-theme="gameboy"] .mock-side .m2.sel{background:rgba(155,188,15,.3);bor
       <p class="meta" data-i="share_hint">📱 Sei sul telefono? SOCIAL-HUB è per Windows: mandati il link (o passalo a un amico) e scaricalo dal PC.</p>
     </div>
     <p class="meta" data-i="meta_install">Prima di installare dai un'occhiata a <a href="#installa">Come si installa</a>: Windows potrebbe mostrarti una schermata blu. Tranquillo, ti spiego tutto!</p>
-    <p class="meta"><span data-i="meta_dl">Problemi con il download?</span> <a data-i="meta_alt" id="dlMirror" href="https://sourceforge.net/projects/social-hub/files/0.9.4/SocialHubApp-win-Setup.exe/download" rel="noopener">Link alternativo (SourceForge)</a></p>
+    <p class="meta"><span data-i="meta_dl">Problemi con il download?</span> <a data-i="meta_alt" id="dlMirror" href="https://sourceforge.net/projects/social-hub/files/0.9.7/SocialHubApp-win-Setup.exe/download" rel="noopener">Link alternativo (SourceForge)</a></p>
     <p class="meta" id="touchHint" hidden data-i="touch">👆 Sul telefono? Tocca lo schermo per far partire le scintille! Se non si muove nulla, prova il pulsante «Animazioni» in alto.</p>
 
     <div class="marquee" aria-hidden="true"><div class="track" id="trackA"></div></div>
@@ -530,33 +543,37 @@ html[data-theme="gameboy"] .mock-side .m2.sel{background:rgba(155,188,15,.3);bor
   <!-- ===================== FUNZIONI ===================== -->
   <section id="funzioni">
     <h2 class="reveal" data-i="h_all">Tutto in un posto solo</h2>
-    <p class="lead reveal" data-i="lead_all">Niente più schede del browser sparse ovunque: un'icona per servizio, con accesso ai siti integrati. Twitch rimane visibile ma temporaneamente non disponibile.</p>
+    <p class="lead reveal" data-i="lead_all">Niente più schede sparse: 18 servizi organizzati in Social, Messaggi, Community, Streaming e Gaming, con la vista Tutti. Twitch torna accessibile.</p>
 
 
-    <!-- Novità 0.9.0 -->
+    <!-- Novità 0.9.7 -->
     <div class="card news reveal">
-      <div class="news-tag" data-i="next_tag">NOVITÀ 0.9.4 E FUNZIONI DELLA SERIE 0.9</div>
-      <h3 data-i="next_h">Ripristino del servizio</h3>
+      <div class="news-tag" data-i="next_tag">NOVITÀ 0.9.7 · 19/12/2026</div>
+      <h3 data-i="next_h">Da aggregatore di social a hub di comunicazione e intrattenimento</h3>
       <ul class="news-list">
-        <li data-i="next_tw"><b>Twitch:</b> icona presente ma servizio temporaneamente non selezionabile, senza precaricamento o notifiche gestite dall'app.</li>
-        <li data-i="next_motto"><b>Motto ufficiale:</b> introdotto nell'applicazione e nel sito.</li>
-        <li data-i="next_chrome"><b>Dalla 0.9.3:</b> cornici e dialoghi personalizzati coordinati con i temi, miglioramenti della leggibilità e mantenimento dei comportamenti delle finestre di Windows.</li>
-        <li data-i="next_game"><b>Carmniell Blaster – Metal Edition:</b> Introdotta la possibilità di sfogare la propria frustrazione sullo sviluppatore attraverso Carmniell Blaster.</li>
-        <li data-i="next_1"><b>Backup e ripristino</b> di impostazioni, temi, account configurati, calendario e ordine delle icone. Le sessioni di accesso ai social non vengono esportate.</li>
-        <li data-i="next_2"><b>Notifiche migliorate</b> con avvisi Windows, contatori e gestione del silenzio per social; il comportamento in background è ancora in collaudo.</li>
-        <li data-i="next_3"><b>Gestione dell’app</b> con icona vicino all’orologio, finestra delle novità e scelta della cartella di installazione.</li>
-        <li data-i="next_4"><b>10 temi revisionati</b> per migliorare contrasto, leggibilità e riconoscibilità delle icone, preservando l’identità di ogni tema.</li>
+        <li data-i="next_tw"><b>Twitch ripristinato.</b> Twitch, YouTube e Steam si aprono come siti nativi, senza sonde, precaricamento o notifiche generate da SOCIAL-HUB.</li>
+        <li data-i="next_motto"><b>18 servizi, nuove categorie:</b> Social, Messaggi, Community, Streaming, Gaming e vista Tutti.</li>
+        <li data-i="next_chrome"><b>Interfaccia Windows:</b> scaling migliorato e barre del titolo compatte ispirate alle WebApp di Chrome. Collaudo positivo al 175% su monitor Full HD da 27″ a 144 Hz, in finestra normale e massimizzata.</li>
+        <li data-i="next_game"><b>Mini-menu e system tray:</b> coordinati con tutti e dieci i temi, con migliore leggibilità e contrasto.</li>
+        <li data-i="next_1"><b>Continuità:</b> impostazioni, account configurati e cartella AppData SocialHub preservati; avvio automatico verificato e sistema di aggiornamento Velopack mantenuto.</li>
+        <li data-i="next_2"><b>Notifiche:</b> il motore per gli altri social rimane invariato, con avvisi Windows, contatori e modalità Non disturbare per i servizi supportati.</li>
+        <li data-i="next_3"><b>🎄 Christmas Special nell’app:</b> Babbo Natale con slitta e renne, albero animato, regali interattivi ed effetti particellari, con gli «Auguri by Carmniell». Attivo dal 19 dicembre al 6 gennaio, disattivabile e rispettoso dei profili prestazionali; indipendente dal tema e senza interferire con i siti aperti.</li>
+        <li data-i="next_4"><b>Funzioni della serie 0.9 preservate:</b> backup e ripristino delle impostazioni (senza sessioni di login), account multipli, PIN, calendario, dieci temi e Carmniell Blaster – Metal Edition.</li>
       </ul>
-      <p class="small" data-i="next_p">Consulta le indicazioni sulle notifiche qui sotto. I download sono disponibili soltanto dopo la pubblicazione degli installer verificati.</p>
+      <p class="small" data-i="next_p">Per i dettagli sulle notifiche dei singoli servizi, consulta le indicazioni qui sotto.</p>
+      <h3 data-i="thanks_h">Un ringraziamento speciale al Teclazzo</h3>
+      <p data-i="thanks_p">Un ringraziamento speciale al Teclazzo, un portatile da 93 euro che, durante il guasto della postazione principale, ha permesso a SOCIAL-HUB di tornare online e al suo sviluppo di proseguire. Non servono necessariamente macchine potenti per realizzare grandi progetti. Servono passione, determinazione e un pizzico di ostinazione.</p>
+      <p class="small"><b>Developed with passion. Tested on real hardware. Powered by Teclazzo.</b></p>
     </div>
     <div class="card note reveal" style="margin-bottom:22px">
-      <h3 data-i="nt_h">🔔 Notifiche: cosa aspettarsi nella 0.9.4</h3>
-      <p data-i="nt_intro">Le notifiche dipendono anche dal comportamento dei siti integrati. Nei test effettuati durante lo sviluppo abbiamo osservato i risultati seguenti. Il supporto può variare in base al sito, alle impostazioni e allo stato dell’app.</p>
+      <h3 data-i="nt_h">🔔 Notifiche: cosa aspettarsi nella 0.9.7</h3>
+      <p data-i="nt_intro">Il motore delle notifiche degli altri social è preservato. I risultati dei test possono variare secondo sito, impostazioni, profilo e stato dell’app.</p>
       <ul>
         <li data-i="nt_ok"><b>WhatsApp, X e Discord:</b> rilevamento e banner osservati nei test; per Discord non tutte le tipologie di messaggio sono state verificate.</li>
         <li data-i="nt_ig"><b>Instagram:</b> messaggi diretti rilevati; like, commenti e altre interazioni non ancora affidabili o completamente verificati.</li>
-        <li data-i="nt_yt"><b>YouTube:</b> rilevati avvisi di nuovi video dei canali seguiti dopo l’apertura della finestra. Il rilevamento a finestra chiusa nel tray, i like e i commenti richiedono ulteriori verifiche.</li>
-        <li data-i="nt_tw"><b>Twitch:</b> notifiche disabilitate; l’integrazione è temporaneamente non disponibile.</li>
+        <li data-i="nt_yt"><b>YouTube:</b> sito nativo, senza sonde, precaricamento o notifiche generate dall’app. Eventuali avvisi sono visualizzati direttamente dal sito.</li>
+        <li data-i="nt_tw"><b>Twitch:</b> nuovamente accessibile come sito nativo, senza sonde, precaricamento o notifiche generate dall’app.</li>
+        <li data-i="nt_steam"><b>Steam:</b> stesso comportamento di Twitch e YouTube; nessun controllo periodico, precaricamento o notifica generata dall’app.</li>
       </ul>
       <p class="small" data-i="nt_end">Per le comunicazioni importanti, verifica anche le notifiche direttamente nel social. Il supporto non è identico per tutti i servizi.</p>
     </div>
@@ -575,61 +592,60 @@ html[data-theme="gameboy"] .mock-side .m2.sel{background:rgba(155,188,15,.3);bor
     </div>
 
     <div class="grid">
-      <div class="card feat reveal"><span class="em">🧩</span><h3 data-i="f1_h">17 servizi accessibili, una finestra</h3><p data-i="f1_p">Scegli l'icona di un servizio attivo per aprirlo. Gli accessi restano salvati sul computer. Twitch è visibile ma disabilitato.</p></div>
+      <div class="card feat reveal"><span class="em">🧩</span><h3 data-i="f1_h">18 servizi, una finestra</h3><p data-i="f1_p">Scegli una categoria o la vista Tutti, poi l’icona del servizio. Le sessioni di accesso restano salvate sul computer.</p></div>
       <div class="card feat reveal"><span class="em">👥</span><h3 data-i="f2_h">Account multipli</h3><p data-i="f2_p">Due Instagram? Un WhatsApp personale e uno di lavoro? Ogni account ha i suoi accessi separati.</p></div>
       <div class="card feat reveal"><span class="em">🎨</span><h3 data-i="f3_h">10 temi grafici</h3><p data-i="f3_p">Neon, Heavy Metal, Dark, Videogame, Sweety, Retro CRT, Synthwave, Game Boy, Horror e Natale 🎄: cambiano colori, icone e perfino le barre di scorrimento. Prova i pulsanti in alto!</p></div>
       <div class="card feat reveal"><span class="em">🔒</span><h3 data-i="f4_h">Blocco con PIN</h3><p data-i="f4_p">Un codice da 4 a 8 cifre all'avvio, per tenere lontani i curiosi. Puoi anche bloccare il programma al volo.</p></div>
       <div class="card feat reveal"><span class="em">📅</span><h3 data-i="f5_h">Calendario dei post</h3><p data-i="f5_p">All'ora scelta ti avvisa, apre il social giusto e copia il testo, pronto da incollare.</p></div>
       <div class="card feat reveal"><span class="em">💪</span><h3 data-i="f6_h">Per ogni computer</h3><p data-i="f6_p">Profili «PC decrepiti», «Normale» e «PC palestrati»: funziona anche su computer datati, con le schede in standby.</p></div>
-      <div class="card feat reveal"><span class="em">🔔</span><h3 data-i="f7_h">Notifiche sulle icone</h3><p data-i="f7_p">Contatori e avvisi Windows per i social supportati. Consulta le indicazioni sulle notifiche: non tutti i tipi di evento vengono rilevati.</p></div>
+      <div class="card feat reveal"><span class="em">🔔</span><h3 data-i="f7_h">Notifiche sulle icone</h3><p data-i="f7_p">Contatori e avvisi Windows per i servizi supportati; Twitch, YouTube e Steam usano solo le funzioni native dei siti.</p></div>
       <div class="card feat reveal"><span class="em">🌍</span><h3>Italiano e English</h3><p data-i="f9_p">Il programma e questa pagina parlano italiano e inglese: scegli con il pulsante 🌐, oppure lascia fare a lui, che usa la lingua del tuo Windows.</p></div>
       <div class="card feat reveal"><span class="em">🚀</span><h3 data-i="f8_h">Parte e si aggiorna da solo</h3><p data-i="f8_p">Se vuoi, parte con Windows e resta vicino all'orologio, per avere l’app a portata di mano. Quando esce una versione nuova, te lo chiede e fa tutto lui.</p></div>
     </div>
 
-    <h2 class="reveal" style="margin-top:46px" data-i="h_incl">I social inclusi</h2>
+    <h2 class="reveal" style="margin-top:46px" data-i="h_incl">I servizi inclusi</h2>
     <div class="gi-grid" id="giGrid"></div>
   </section>
 
   <!-- ===================== ANTEPRIMA ===================== -->
   <section id="anteprima">
     <h2 class="reveal" data-i="h_prev">Un'occhiata dentro</h2>
-    <p class="lead reveal" data-i="lead_prev">Un assaggio del programma. Cambia tema con i pulsanti in alto e guarda come si trasforma, icone comprese.</p>
-    <div class="mock reveal" aria-label="Anteprima illustrata di SOCIAL-HUB">
+    <p class="lead reveal" data-i="lead_prev">Esplora la nuova disposizione della 0.9.7: prova le categorie e cambia tema con i pulsanti in alto, icone e colori si adattano.</p>
+    <div class="mock reveal" aria-label="Anteprima illustrata di SOCIAL-HUB 0.9.7">
+      <div class="mock-titlebar">
+        <span class="mock-window-name"><img id="mockAppIcon" alt="" aria-hidden="true">Social Hub</span>
+        <span class="mock-window-controls" aria-hidden="true"><span>−</span><span>□</span><span>×</span></span>
+      </div>
       <div class="mock-side">
-        <div class="mock-icons" id="mockIcons"></div>
-        <div class="mock-btns" aria-hidden="true"><span>⟳</span><span>📅</span><span>🔒</span><span>⚖️</span><span>⬆️</span><span>🎨</span><span>⚙️</span><span>🌐</span></div>
+        <div class="mock-categories" aria-label="Categorie dell'anteprima">
+          <button type="button" data-mock-cat="all" aria-pressed="true" data-i="mc_all">Tutti</button>
+          <button type="button" data-mock-cat="social" aria-pressed="false" data-i="mc_social">Social</button>
+          <button type="button" data-mock-cat="messages" aria-pressed="false" data-i="mc_messages">Messaggi</button>
+          <button type="button" data-mock-cat="community" aria-pressed="false" data-i="mc_community">Community</button>
+          <button type="button" data-mock-cat="streaming" aria-pressed="false" data-i="mc_streaming">Streaming</button>
+          <button type="button" data-mock-cat="gaming" aria-pressed="false" data-i="mc_gaming">Gaming</button>
+        </div>
+        <div class="mock-icon-scroll"><div class="mock-icons" id="mockIcons"></div></div>
+        <div class="mock-btns" aria-hidden="true"><span>⟳</span><span>▦</span><span>♙</span><span>♧</span><span>↑</span><span>◉</span><span>⚙</span><span>◎</span></div>
         <img class="mock-logo" alt="" aria-hidden="true" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCADIASwDASIAAhEBAxEB/8QAHAAAAgIDAQEAAAAAAAAAAAAABQYEBwADCAIB/8QAShAAAgEDAgMFBgMFBQcCBAcAAQIDBAURACEGEjEHE0FRYRQiMnGBkSNCoRVScrHBFjNigtEIJEOSsuHwNFMXc8LxJURFhKLS4v/EABsBAAIDAQEBAAAAAAAAAAAAAAQFAgMGAQAH/8QAOBEAAQMCBAIIBgICAgIDAAAAAQIDEQAEBRIhMUFREyJhcYGRofAGFDKxwdFC4SPxM1IVQxZy0v/aAAwDAQACEQMRAD8AicVrTcPX6+VtNTrJE8tGYaKNuVWq25nEpPVen5cc2SOmlniia2R0dfw9dG9orWE9TU3Ff+FWsuSiAbd3sFPrv4ak3q6U17sNdcpauBOeCnHc5xPDWQryoVH50cFt/D5jUmvs1lvr/wBp/a4orWYDPc6dW/EjnxjkC9ffb+vnrL2qBbpSbnNI0kT9QSkAeOsczG+lMVkrJyR/RJn3wpC7NpS1nqk68spOPmoP9NNPFyTJ2M2ekpopJZ7hdZJAkalmYBnOwG56DSh2VuCK+Ftt1P3VhqxF4qv9Fw/QWqwR0NIYIyprZcu4BJPupjAO+5Oflre4pZ3t9aWws285SsEiY2zgE+MbUG8+wxkW8rLmQR5Kr3arfcl7IbXa4KW9zV9R7TiGiYQiM8zDE7HGFB8M5J1I9qgfg/h64qwNzvqUNlY5xhY5T3u/qBg/TUHhS2XXiWsgsV+4kuLW4QyStHSBYe8POCQ7AZbPOeuqyqLNWVNfdbVQ1js1qqpRTULyHmZQ5DGPw5hgEgbnWOdwhbVy5bXawlYVnMSRCiYBPfE8o1PK9m6DzaVsDMCIHePZq6botMnaTVVlZceHaBko6sJySYmGVVFknY+OOijoAdIkEHDp4Jm4Xtdbc77cHrmni9gpSiyyCIBSxbbkG565ONKPZpb4K/tEstJcYkmhkqfxY5BkMQCcHPXcauLgGkNutVtWRGpfbLpcKvuwnKRGkboBjwHl9NDXTIwwBGcqKQkgCANM5HM8Dx8auaUbgyRAJPrHhUThqWtt1DFZJYaiwJbbFNLLVVSrjvndcyqVJyAc+vTUHsv4hpb72+2oxtJLRtSNQiWYYep5Iy3O482IzjSNeOOKquje0WKnMVqkpfYIo5j3szqzBizN+8xx6DWzs+qUsvaxwsU/uaaujp2lxs7MeWQ58d2x9Bo63wuA44+kZlA6epJ3Mk8JIFRdfzNw2eqCPPkO7nFOvE9L7LXSQAY7isMYHkMsuhcrd1VUwEbyyliVjjGWI5Tk+gGRknAGm/tOoXouI+IZ5XIiiqfaFQDPu7Mf5nVf364vbaUxjHt9V70zHflx0X+Fc4A8WydfQMUxc2zbLjIla0gjltMnupL8P4ei7bfadVDbZOY+kDtJ2ph4ZuE1NxzY3lWGOCeR6JwJi2RMhTfGAcHl8TvqwuH6VVjo4Z46WQ08xjfmIzCwfblHT4VbOdcyS1k61sdTDK3tUTiSOVjlg6nIP3A10Za72t1pKe70HIoqokqJEH/DdwRIDnx5g301kb55+4V0z5lR7Ipwyi2bPR2iSlA4Eye/+qJH8OsgYIyRHEarg+IDDfx69fMk6LLWR0tG7zOsccWXkduir/rrRUOJaeId88rNMq8x2GFJbb08PpoRxDZW4kMFpmd47YxM1YUbDOBsqA+pzn0GsldpSq5AWYHHup/bqUm3OUSZ0oJU9s/C1PO8Z9tkCnZ0iHKw/eGSMjRC0dq/B9z5F/afskrHASqjZN/4tx+uj9Nw1w/baQRxWm3Q08Y6vCpwPVmyf10t8Q2LgesiL1tkg9/pNDD3HN6hsrn9ddHyazCUK8xVcXSdSpNO9FW0dwiWWiqYKmJhkNE4YH7a3hQvQAfLVP2W08NWS4d3bKq6W9395EfmGfVeYYP0OrTtdwpa2JVgq0nlVfe3Ab5kaGfZQg9SSO0RRLSlkdcDwM154gpqitslZS0UgjqJ4+6Vz+Xm2J+gJ0iyXy18FU1Pw/w/CGkQ92FjCmSSXAJOWIXPQlmOFyBudtPV/rmttlrKuNeaWOM92vm5OF/UjXM3GFDVxXNaae0TTXASxVMNTLJzRtAQeYGPGDzScxLZ8CNHYbbh8EOHqjXvPb3fmhL14s6oEqOlXLWcT8S8MNTS8X8P3Git1VII/aWqI54lDdMlVHIfXONCO1sKO0JLmSXjq7PSTo/Tn90oTv8AwasvhO4VXEfY5FQ8SCklq7xVTR0kSRYi7gS551TwiQBsegHppb7VrRJdOBrZd6aJBJapfYpyPGnlYYP+V+X6Mda74fcYsMTaAEBUj350kuyu5tlFw6A+h3+1VjToWp+9GTJIAcvjp4DbRLhy2TXO7LCwHs6DnmIB6eAB9dJtfxFWJU1FNQ0kSCBzGZJmz09BpeqeJL1LFJD+0p44HOWSE92rfPGM6+l3OIJQghsE9uwrHLw65fSpSYTm2O8d3cKvjjTiSis1N7IKqCCdlwfeGY19AN86qms4ut8W1OktQ3mByj7n/TSXBSVFX3zwQyzmNedyoLEDzOnG38LW9rtQ99UZpOWJKmIn3xM6Aqo8cNzZz4craUjEXW05UQPU0XhPwuhhGUGSdztP+qE1fFtfLkU0cUA88cx/X/TQarrqyr/9VUyyjyLbfbWgj8QqozvgAfPRa98NXix0VFVXehlpIq0EwiXAZgPNeo6+Ogn7zMoIeckq2BO/cKZN2zbeqE7VCss4pb3b6jOBFUxuT8mB1cnF0SydldCGOFo63uWPkFlkT+WNUg+VXpg7EavW5AVfZdxAq4buqvvx8nMcv/1nU7Pq3Se2lWNDKlhz/q4n1kVXNmohcah0o6R6yfm5YoVGAv8Aic+Ax99WBYOAjZqmiuTVizVcbFgsS/hsSMBc5zjcgEeONMPAQmhsNnuNlty2uATsU5zlpHC8hdmYgNGWZk+LPTbx1pvfGFvtkklNLTVVbyxJK/chWYq+DzcuQepGSOhI6basu8TzqdaQvIBpMyQrXhy08aEv7q7X0SEMmCTKYHWTpJzTvrsDpSz/AGglkvF7t0NbCtMwebdDMVyu6jHQEnG/j5ag8F2yOpFVDVpJPXUzPElOgZN13B+e3Tw2zrxwje6Gsqb5daqC/W1XAEdVSZaIVRBVWmfA88lQd8nbRM8SwW3jK5SWKOOGy+7CstUzTvI6KA55s5ySDjxIC6ytte3QelbhCTExymSB2E6b0/uLVlm0Um0ZTnjSdyYgSeYGu29IlFZ6qRJlio5auvkDAqEJSAfmZnO2R+njoJyJGzo+GKsRlCCD8j46u66XX9t8IPJRy01NULIU7tcyIDnY4G2/nuAfM6qG4QUkNU6R1jTY6vydT46+g2tyHk50azr7/VC2bz942pbiAgIOWJ1nedd55jSisfEPC9QffpaikPmqkf8ASf6aYbHxBa6Ohr6S2XamWOuVVkFSgYjGcY5gMdTqppLbUISDFKMeaHUNlKnDAg+R21ibh7OMl0ylQPZG3cafIvp1KQfT7VavCtqS03x0irI6qKqUMGUDbDgY2J/e0uQ8WvSSNBJFMndsU/Dkz026HWns5k7m/HHUxE/ZlOhV6pFN8uSmRUC1Mgyx/wAR0a/cON2zbrPVEqET3fupuLC20hCRGuh1+9P/AAz2jx2q6RVqMjSojJyzxkAhsZyV+Q0IqpvbuKKm+2y4U0FVLUtVKgPMEZjkjfqNz4aVLfHTR19MjqJg0ig95spGf5as08FWmpGGtM8jDrJbKtJB/wApP6aRP3QLpuHmsyiMpPEjkZP4rzRt0JDalIRBkDUeIIBFLtTFfTcKa605pjcIJO8FRTsFdmByCwOASOnqOudHrnxjxRW0b3ysqaeGspGNJ7OsfKUjcAMeXfZsjfPloJeuGRZrfWVVJWXejeBQyRTwMA+4GCRsP11O7Lnort7fDxJFU11JID3iQvySNgKVIOR0I0fatWN3JQyStKVAAgHSJIEgb8tu2hr2W9UuiJBJCgRpzI/3WngdrNYKSO83h0qKmokNPSU6PvEoIDzPjdcA4Hid8aD8RcSGv4qiuFKgho6KVPY4VGBHGjZG3mcZPqdWdP2f9n9WSYK3iO2MfCSJZlH2B/nobU9kVmmJ/ZnHNCcjZaymaI/fP9NJ+qy8q4uG3Ao6dZCoA5CAR499QF2HWgy0tJSNdCNTVjdtUitxLTtHvHXRQ1J9UUcx+5VR9dUDxLVGpus7cxblPID8up++dWfxrepqiagpKoQzVlpoI7aJKZ+9FVIBzcyY3OQE26jfOqirqeppKgw11PPTzkcxSeNo238cMAceuos3CrooUr+CAkfumXy6bDDg2n6nlqWe4aJ/Joz2e2ujuvFUFPc4XnpVilneFW5TJyLkLny/01c9o4ctzUq1HCkk9LTnLvbZieU5PVebJG48yp9NUpwJXpa+MbTVTHlg77uZSfBJAUJ+nMD9NdDV8c1tslqp6aPmukf4cJOcKd+YkDcrj8vjpZijzjTycpiR4cZkeXbV+GsodaMjUHx4R+axW7iseOULyLIAmTy4JPXHngnb10boAFkkIG7AZ+ml68zTyW/29oWjnhbuZlXBAOPiB+uP00atM/exQyfvqAd876T3p6VKHvA00tRkKmj30n9p19r6esttos0KzXS4TCClRxlQ+d3I6EL5HbO56Y1XnavaYuFa+qt0lbRVt9paWGpra26ZmmqpJW/u4EYFQqg5Pjjx21ct04dpZr5R35IlF2omDwSgeIPRvMHp9dDO1Thy18dV8Fzkt9dRXpYVhmAgFRTzoD7vvBgVIyd/LYjbOmeF3DCG8uyhvOk0uxFh5S5/j2axQjsetFl4y4YeOzVDwX6jgjlrovZzFRzF2YBe7yQGHL/eJy9Rt1GmW22SBFadHlidvhAIJjYb8ysOv8juCNRuBLJU8LW6qpKLkilq+VZ3UDnaNQQqbbIo5iepZs9fDTI0IhpgiZJA66CxO5bcWOi34mjcOZcbQQ5sdq8VStW25kVgspAKsRsHUgg48sgaDrbqW7UUK3C1oJISwVJyZBESfeEbHopI6Y0WpW5SU8DuPnpho6aK42KcRRn2+kPOAi5MsZ67eJGhLZS1AobMHcfkURcBCFBSxI2/ulmnt6QytKrMJWUIZC7M/L+7zHcL6DA0XpaRK+w8RWqTdKu3TAAnYMFJB+hwfpqOuCAQcjz1KtNTEgrJQ4dDSTqGQ8wzyEb4OrbJxfzSFk6zVV4hPyy0gQIrj/iKVqe71LL1qY45s+RI30FmdXbKoEPiB00w8bxcsttmO5eDkJ88YP8AXRjsss1tle58RcRxd7ZbNGsjwkZE8rHCJjx88eO2vsGKXosWluOSQDoBuSrYDtJMVibIl5tCQfYpX4XqqmkvEUlLDPMSrLLHApLtGR72Mb7DfPgQNNVPS3CrtddxPYqQ1nstQkMlfWkPOXOArJEPdGMrucnfVn9mPD7W7jPiK+0FjqqW21AiS3wSJyMYZJBzsFJyoAUnB3xojS1dp7LbEae4k1FvqbvOHMcRJjBXnQcp645QM/Xw1hL74sWXSxZt5l9WBuTIlQ02I0HfPKnLLS0N9ZUDXw4A1o4S7P6PhTiWkljpVnqmtLzS1dXhkp6pWUZG2FzzH6Ltqle0KSa5cWzf/jbXxgoBrW9yIsBlwngEB8tW3aO1Ph+vtA/tIZ3mqY6mnMESli6swPKcHYkEKD89xpeZaLiWg4vuV+sUdBS2GhWC30EZMfcFgxUkjqx90+W+l2EvXlldrucRQSYCZ01lUDLOp1I2gAbyYqb7SCkJRtv6Tr4d5qlpcljkgnzHjq++ApYKjhC6pWJ31O1HTTyJ++BDysPvDqhCOgOrt7HW7+1vATnvbayfVJ5B/KQa+kp6ryTWO+IU5rBauRSfJQoTeuO71DTUNPSqKMUSsue4RlcSErsu4LlSADyhtiSTgHTr/s+3K/W2/wAkIsVPNUV/PPUXK5K8TQKBhQZMYAZ/d5QMk/LSTboVVlaGImfmGTkncbDHr8tWtR8fVPA1hC36M3GneQztSxyd1JEzMN1PQjmwcH824OgMQwJdm0XlrBM6xy8fffTBGKtpuE2uT6hAG5kdg4ROp7KX+Prvx9xTw5fbPV8P01JQ08UtxrlhpGhEJifmAWQ/G55TkgbjVWQU9dd/ZrBaZIO7gBqZnqHCRAnZRkbnIAx44Plq5rz25UfFFDV2X2SttVrkQislmZp6mojPxRxhRyoGGxcnYE4Hjqt+FL9aOC6iWaNaqvnmlEcBiMUscUI3QyKVLNyvykEY5lBG22kKFhBAV1qavtOOoUpsBEeMdvCahUVSKW30812SSnpImaNYYJCis3QqBjGOh8M4+utEMdBS08PtNvgWSVe9/F94sD0O/gdPHGctq40vUvEl2nkSl7mNY6dYjGZzFkBmyPeOWxjY4xnHTSDdqehrrjUVRNRH3zl+QEHl9N9br4Wt7jIp6CUq4dv2B9mkNxkunlMpMZdzsCeQ58+IpuWrafl7viqxVBCBQKikCnA6A7frqDLZajnepapsdfHzbwxy7HPkvXGkH+2hb+9t0Lf5/wDUa9Diyhf+9tS5/wAJX/TWfSFDRF75o/3WrQnCgf8Ai9VCvtsRqLjiWEqqH31wnQZTO2tV5po5uKLsr86gzc64woIO/U/PUqiu9srbnSey0DQVTSj8U46YIIzrVxFeqqjvNREkUTx+6w5lPio0Q+2PkwC5PW3APEDhpyqlaWcmh6uYxx34cKjR09upqqAzVkcYWRSRH+I/UZ1fNRbeEKtA0HEFrUqMqa+0SRE+XvoV++ufv7RFj+Lbad/p/wBtb4eKUQ7Ujx//AC5iNK+hZV9ThHcP6NAO2zSzII8QfxVscU2Cn/s5dv2ffLPUJ7LIxjpbo6j3RzY5HznpsudyNVt2b1UlObi0RAkWIsuRn8jeH01st1yS6RVbR22pnWOMmYiUfCQSc5I8j9te+DZbe95ZLbFNEkkWGWU5zvjb76cYUy23dBbTwVodNQRKSBVKrUNNKEaEHmQfOmzhCG/ca3F6KBo/dYDk+AMpOzbDz6+mmrtLt164QqBUVlsSWimJKPFKCPAY28cnpjxGkLsq4orbFxMKikqKakZk5GeWNpRkEbco3bIzsN9OHE/El646uNusVYaamE9UzwxUycpy395NJkncKCQBsCfE9ALvEHLG5+YSs5oO/KZ24ARQVhghvVrGSEJ1J4Acu0nWB3UwditmQxT3+viU1lTzGEkZ7pGJBI8ubB38saMds1qoq/gK7mVFM9vpxXU8h6wuHVSoPgHUsCOnQ9dMVBE1uCQUB7iGNFiCBQV5VGFBB8hpI7crkLd2ez0vMTUXaqjp89CUT8R/p7qD66wrV4q6ukq/kT/ZrbXNuhi2KeAA/Q8q52YBsqenTXQfZ5xEOK+HoI5pmW8WzkErJgvgbCTH5lYbHyOfMa5tSSdpmj+ID8w20Ssl3r+G7tBcbbOIqyM4Vfi7wHqhXxB8v66fX1gq7a03GxpNZ3nyzknY7iup6aCsgrKqgrYUqLVUhnWpBC92SN1ZSfPoRofww8lHNPbKhmaWFyVc9GHhj5jfS9Tdr1qhtsE1/tlZQ1TLnuowsoJ/w7gj6jQiwdpFv4q42FJBDLbI6qPuYppZFJZgcgHbC56eP66z7VlcLC23EQOfaNj/AKp25eMpKXEKk/g8KuBlEmDk8p8Aevz9PTXladF6F/XDEZ+modDVyOeWeMxsG5XXIwD5j59dTIJ1dZGfCLGTzMTsMeelCmyg5Vb00SrMnMk6VIUYGBsNaa+VoqcFAOdmVAT4ZPXS3VcbW6KrjgRJW59wThMj9456L6nrkaj3HjKIQqgoTIJBk80mANxjcDr47aJFk+r+NDG7ZSdVUyRQSAq5ywyDorbqw2mvgrO8VY4/fkOdgn5s/IZP01Sd8v1XUu89HDUyVHRRzOV5R4AAgk5HUf8AfU2eLim62CW33eYWyiZk/FcEvOh+KMjdmPTYbHx20S3h62VJWtQTr7jnVTl6l8FDaSomjXFXHC3WWrjtcJPtJd1jQEGTJyqjbZTsC3nnRvs7o6ig4Ru0lfSw0FSsE/eQ0+yGTkYAqWPU8y+m2hfAfDkVJLNKiyd3TjvS8zc0kkhPKvMfuQo6Y3z4O0wWi4PuE5JzX1EUKlQOjSDOxG4IjOcZ8/k0tMrlylpsaEyT40rxJLltbLdeOoERy0mqU7bLXFFwrRTU8SJ7PVgNyqBsykeHqBr32Q01XXdn00NiloUuFNeY6qpNYAyJCE2cqeuNyPUddMHafRvWcE3xSchFSeMeXKQSP5/fXO9MsjOY4pOQSLhiX5FI8cny1u8awxWJMlpKspBBkiRpzGk1g/g67JtYPWIJHmAfzV8duvHDUdLUcP0E0y1cwgkkqYzyc8JQnGR5nB+uodx4TuHG1rssnEvEUVHxBX0/eUVvaL3ZERThmxuGIOfTPjvqqb2xNRSy3SrmrapggZ5D8MS4AGDuRjoTjbw1f16tiUfaEnHVxq6dOHbfbVaj5ZBmRuQgKo/zE+uRrCXlonA2GGbc5XIUc0AlSgEgJEj+RiewaVuJW44oL20BE7DfXuofbuy6gqOGuEm9jgp7xSSxT169HmjL++G88YGPkR46UeP6+5w2/jyGC2TG11V5SJ64MAid3gCPHU9F31NreOL5d+IbNe7BEacU9E0FQ1WMRvzHLAjxAOCMeQ0IuVYGtdb+1LoKqkqqt600zNyU7THqQB7zD5ZHpq3DcOxDpg9ekKEzBJlPXzEDugETpw4UcnDXHm5QMqeZ0BEb9vbFVWTkat3sNqcT0sbH81VEPqsTj/pbVXXarNbWM47rkACoIou7UAeQ/wBdPHY5Ud1eIU/KtdGP+eKVD+vLrdqJlKjzFY7GWQuzfbSZGVXoJ/FO1VQ22zVgbiSvkt1E3O6vCgkfHNgegznSFxHyVt0ktdDHLeKoktDIsTMzhujYPw7Y2Ow0y9pFZNQXKqemEcsyFi4lTvAFOCBjIxk/y6bZEzhmVbPazUmOL9r1UXLMyxhIolJzygfmPTcn5barubW7xHE1Iz5kADTSE6T3ye/7UstbsWuGNv5JdXtwnXnyA960JtfCnElJYf2fVTUNvq63FMswk5pUgOS0bBfDOMY9RnS9W2yv4Tq3pVNNWRqPjp4zkfxb5X166e5K+npaOaqqLjSQ1kn55Zg0rjyUD4R+p9NARXUZWR4yzJgl3KEA/fTNHwuwkKKFEHifD370qNpi104oquNQBAAEAmd5M6Dbt7KkcLcQcO+w1c97t8twq5ZBHFBAAY42QbuykDBxnc9RtgnOgsdO0sSOUILDOANhnfG/l00PtdW01XLHW15WlGF7wlSRg9GbHNyj5nVu0XCFG1LG0sk0rMAeeM4U58vTVHwmlNoXblTs546oJMRxg6CaIx3FkWGRtxHpVZ3Xs/W+T3Cs4MNGtvoKVZZ4ZqkCQH3skDfOcaVP7EXl5iiRQMwAJAmXYHOP5HTLw5VXO02tKmyVTd5cEENfE6RsO6GScZGQdz676kXK61FNdyaepKowTlUY95euPPrnWZKgvQVu1WtukF+6SUglOiYiFA/13TSDb45KK+08UylJIqhUZT4ENgjRviCkkqeJEiiJHPChO3lkE/TGoPFOIeMq5l2UVPOPqQdPdpqqWi4xoqm4QpUUgjPeRMQA4DHbf56YKcUmwWU6EFPqCKS3ssMuoH8VfsVNsddYae3Q0tTwda6+OFGWSsYP3rgj3WJDYyD59R5aqq/W1qWd5o1PcE4zn4W8Rronhqt4WSy0S3mlqlqrZLLMY4qXmWZH3USHwAPn5eWlfixrBN2QVNJW03cX2jbvaVpEI5+eVSWU+J5BjfwG2kCX3FGFGRSS1ecK051iCP1v20odi9OlXUXqncBuenUcvmCSp/6hoNwBT1bXwyUsIYQp77ucRx7jBY/ToNz4a39k1ze3cRVCQIHqamnMUCsPd7znVgW8lABJ9Bpu4iUcMUMdvo1CFyzK3ix/NK3qT08unhqlm7es7pZZHWVljsgamttZWbV0wly4VlbbnNzMxAHaaF11XQ8PCWK3oJrg4IkncbjPh/hH+Eb+Z049glnkq6+48SVpZ+UGkgZ/zMcGQj0A5V++qvtdsqb9fKW10R/3ipfHO24UdWc/IAnXU1gt9JYrVSWqijKU9NGEXJGT4lmx4kkk/PQGLv8AQtlBMrXuTvFW27qrxYyJyNI+lI2nt5nmTRJE5cheYg9Fzn7a527brzLxBxw1rt6tPBZ0NKOTdTMTmVs9Bvhf8mr+vl1Ww2G53hwD7DTtMgPRpPhjX6uV1yvLdmiSSCmYMfzzeLv1ZvmSdU4FbyVPHhoPzQ2LvyQ14moVBaf9+7mpmjIjBedYyfdHgC3r6eupy1dFRxTV0NLDGie7CAoDOfPPgOmhEUhitVbGpJlmfDN44AyfuTqDdJWZYoFJPjjWlJJGtJNtqi1U81bNJU1DFnPU+A8gNfKBZzX0wpR/vBkXuv4sjH66lzwcqwU6eJyx8z4nRvgGlWo49t6sAURmkx/CpI/kNUur6NBXyFWNI6RxKOZrpfhe5NxHZIqgxxxXOFuSqgOMlwcEjyU8pPj9Malywxyx1FMeZaaqDI77hskYDZ+2lbh9Zaa/ypSTLBPUqZYXYZV2XHeQuPFWAVvMFSRvpziuVBcag0lUXoLuq57iYg8+/WJ/hfqfXGcjWZeSLn/I19XL8itG2TbS259PP90rWTg60zz189xohPXNUmT2ojldSMABSNwBgHy30UrLHIgeWGsLL1ImiRj9+X+mjvsbR1RiqHIgKnLNsAdjsevQED563yKY5XT4uU/lOcaFccf/AORR/qr2Qyg5EgH80juYKIEVtyWNI+oSaOPlz6DB0Hl4ks8Jd7d3tc/QezqZDucfEdsZ2yNPtys1ruRD11FTTt152QE/fWmktNvoe7FLTRwgDlXlGMDy++uouWo6wJNFqfuNm8qR3H7bVp4YhrzStUXGNacyHMVKpz3Y82Pi5+wG2h3+0HWfsXs44ZpSGHtdYkjNtsELnIOQVb8TOR69PFppY2lqIYxI3MxI5M/FkdM/11WX+2FXxxxcK2iNsyRwvUsM9AcKNsbfCehHTcdNMcGlx1bp7BSPGDCUtkzxPbSlQcVVi0NbBcKqorrZLHLTTLNh5ItiOdTjJA2yDnbcb6rNYT7PFLGwYeY8xovSVbR2aeWJiGaoGGz1OATqRDS26rphMyiFmO5j25T4g+GPnre4bi3yxIfTmSdN9RWYRYssqUplISVbxoNONA6WnFfVSvXVyQD45JZcszfIeJ0xG72e1UUMNKJ7lKm6Coc93GfRegPoBn115oLLbnqA9y9pno26SUBUOo9UOx+hz6aIjh3hczju7g3cOGdGlkK+6D44Xr6aPAZvTmQoQOelEN4urDzAblZ/llzeW4nwmlG632vubf7zOe78Ik2QfTx+uoFRUSVEveTyNI/TLeA8h5DVxUNj7OqenX2iYVUoUOzl5cEMdthj5ans3ZzRIZP2fTuqZJJhZ+nzOoS2kwFp86Uv49cvrKjbvLJ45Tr51SEUka7MCc9dtM/Z/OI71IkDshZoHQj4gwmQZA8wGOhF+s4N3r2trx+wiUtFzSKpVGOVBGdvLVmcEcUWzh2xilq6Emqhlcq8SKWwxyq56825wPLQhxBt4dGsgAcaMvhdIt8zTJWTw2OoO8194j4b9nmNLUXSqqZVOSiRLFGc78zsSSfpk6FU3BtdcJFjpZ+9iUAGeXm5V+Wf6aMXPjazVNVPcKigq3hhCxFSwCs++2fE+mmOfi2jNtpZLW0ReeNWjRiPcyBgEDx30+w24sWQr5OMxHWOv5rK3L+MMobbdQSo6axA8v68aRrlb6Hhi4rTUlOlbVJ77TTAbHp0IIG+cfLRW50/EUNA1TVxW6mXIRomKNIuV5hleX93f9DvtpeudzfvZ5RAk01WTiSWMOcDZQnkd+Yjxz4DRSss9TQ1tNSz0sMdTUxpLGjGMnlc+6SckKT5E7azz+KuuOkKcOswJ4dgrWMYezkT0yQpQAkkTrQcmudi3tqRsf8A2oUU/oNeme5scveriT6TMP669XZJ7dWz0svsrvESZcFChwucBsbEZB5dy3hjUeGrVg4OSUYoSeux2/TGvNKQrf70ai3t1GMgrXaL9Y6a3xB5I452Tlk5ITzHc9SBph4d4v4aoLRcKWakqLhW1KKIJzSrmmZc+8pIyMgjppD/ALVcxxBbgT6N/oNbG4iuoXMdsKr5lHOoC2sU7vz3IP7py5iilpSkkDLGwPDxqHxN3lyvNVW0lJVCB8EF4iDsoBP6ancSysrWqpEIqFBLNG2SrYKtg4+f66hNxFdqgtCsCAsMECIk40YaGrrrXRLQvEkiqC5lOAByj/TRSE2xt3EIWSNJ05HgJ7aAW4HS4udTqdO2nSTtVv1c90qmsfDyPdqZKasEhnJkiVSqqRz7YDEbb76r/j3iC7cW3KnlraaliFJTJRxrScwjMaZ5fiJJIzjOptPYbqwBmuMKodvw0J/XGts3BFTTcnt1dVxCUlULQFASBnG+gHW7IIHRBU0HrOpmonZ1RvTXSpnlAWRYfcwQcZbBP6ak8Y3CSov0xnYuyRIiknwC/wDc6D8FVrUd/kgnct3qmLLH8wOR/I6JcYwN7ZHVRozCUBCFGSWHQfUfy0hISm8zcCNK1PVcwEBrdK+t78RTv2AWM1l3uV5lBApIxTwORn8R92PrhQB/m1d1JTPFze4kef8A22OD8gen30F7ObAeGuEaG3yACqK99UkeMr7sPpsPppnKs7RxRDMsrCNB6k41lcQuPmH1KG2wqdk10DISd9zVSf7RF7kpbPaLBCyr7cxr6nHUojFYl+Rbnb/KNULQvzoc+ZP66b+2O+C9dpd2nifNFTSewQHw7uEcgP1YMfrqRwD2XcQ8Q03t5SO22iT+7qqoHMoz/wAOPq/z2HrrVWyUWdskLMc6zTylXDxKRJJpKhYe0TofFs/oNaAveXRiekYH8tW/xb2J1lvtklx4euT3OeBO8npJYBHI6qMkx4JDYH5Tg46Z1U0fKJZZRuCqkfbRDNw2+nM2ZFVuNLaVlWINfJ25ZDJ4KjY+embszaOHtDsxlx3clQYWz/iUgfqRpRkJa3wnxbmB/wDPpqXRVEkTU9TA3LOhWRG8nUjB+4GpOo6RCkcxFeaX0a0r5Gula+3yRVh7tik9NIJYX9Qcj6EZB9CdMVzoqe92xJHhViVzyMM/NT8jqLZ66n4t4cortSFVkmj95f3XGzofkc/+HRCmlamq44XGIpRyjb4XHTPzH6j11g1FaVZDoRW1CkrSFjjSfPPdrNRVNNEwuFDMN4KpiWTp8Em5HToeYfLTdwzxTbr2oppGanuKKoannAV5CF+KPwbbbY+GwGvtZTw85jmGEbdXA+H09RpavlgoTEWrREkI97n5hy/P00wt8RMZHhm+9BvYelXXaOU+lPbW2THMFOBkeAbAOM/fw++tBpZT3cnduYgSFaM5wR5Dx2ztpM4dm4j7yY0V4qqe3qo9minjWZlAUguxcEgHwX6nc6j8QcXXins1xuFZdmhooY2VEpYUhMp6ZLYLZZumCNWdFaKVoTOmkc+FVZrpKdQI5zw50+XK72rhCga58T1EdJHGxZI0bepOMhFXrk43OwHy1yT2ocZVfHnFFbfKwGON2EdPDnaKMDAHz8/XS3X3CtulTJU3GqnqpfiZ5pC5J+Z1k8ZWjhQfEzDWkt7dDCcqazrzynlZlUZjHd2Whh8W5pm+pwP0GoxaYv7PTE88mAwzgAeutlbN3aDlG+AiL8hjWUUBLJGpy7nDMfM9ToiqaOwzxW62xw0maiaR+RC2wkfxb+Ea23KBFV5+8xESO9dBzcjj8+P5j5Hw0AkquesaWHaONTFD6AbZ+Z3Op1gqxFUmnmwYZtiD0z/36am24UKzCvKGYRRE0Fwjp2kjt10L7d0gopR/mzjbAJ88k51IkopGdoYKavlkRu9mY0k6hpMZyduijYDqTvjfW6xcOX283uS3WziM0OI+9p1qq14ldRsUU5xldtvLfwOmJey7tCgJ9m4hhbJz+Fdev2bXbq6tEwXV5fCuW6b5MlOVXeaULlbDb6cI7V8lTIVd5HopeVFYZDMOjNuNvA7aiU9HXVM6w0lJUJKysGmqIXRadB8Tsx6nz+w07t2adp8vurdZJeQ821yJwfv11qqey/tUqYHp5pameGTZkauLKfmM6BbvsMH/ALwfKrycRiMiQeevnSFeqhr1W0tksMLCgpvdjXPxt+aV/U/oMD5s0NuktcEKTTQsFVYsoCDk7Z38hzH7auXs/wCxaCyUSG7Sl6hwDKkY+I+RbwHoPvpE7Y6Gej4qqaN7LcUoVQCnNBSiSF4io3J6htiDnf76FscabeulMsqyogz2+dGKa6JmVarOncKQL9ePZaqOCiijlqickNkhB4DbUFqq7l5Xe2RM8pJdiGyxO2++tlJDR2+ZpVpb2snXM1ECR/8AyGpJvMAPv+2r/FRf/wC9PEKaVqVfag8vOvnD/fGGSmngEUnNzIgU5OfHfcn11oudSIr5dUpWTuVqnVSACDjA2+2tddc6CoQg1VVC+MB1pdwP+fUOBrPFGFFymX/9of8A++rEqAVodBUCY0q0KO2xyUwmgoqBA0aycrNNMwB6bDIzv00Ir7zWUK3ZI6eiSegqEh92EYYN47jIPppbulyvC1NRRU9VO6QStFHHzNgKDttny9NbqCjuksdYojkQSoroJcIDIrBgd8eR0vaQ+FEuKBHARVji2ikBtMHnNE0vfE8N3gp7gk9C0kLSwd6jwBiPHw2GptuqI4+NJXqiDF7XzvzbggtzEn6HWu/T3riGupaviaW3pBTRyKIYSIyef4t8ncnG5O2htKZq/iec22nlqgSoHdDmHwAH3un1zouyeWhlarmEmDOum88a6kDMpKNdKuio4osEScuDIoPwrASNunXA0n8WcW2niAQQ0K/jwTCTvC4OBykEYBOMg/pqHScB32tEJFohgSP4JKuX4d8+P+ujVu7OKWlANxv1JTecVvpwx/5jnSp7HrNr/wBk90n7VYm1eVumK58uQaC91IUlWSdiCOo97Y6vvslszXWOl4hvEXLFGcUcJ372UbGXHkNwvrk+A1Nvlh4Js9rqJjaprlWGNliM4HNJIVOPLPmTjYAnTlwasUVhoEjC8tNRwRqB4Duwcj576SXmKC5ZzNJI1iT6xTbDWVsqU3m6pAJH2piXprQ11htdypamUSP3LBljiiaRnPTACg77690bM1OrP8TZP668VdXFCQhbmkY4CLuTpIkwQaaqSVSkVVfAHZZSW66z3jiZFr6gzM9NRyDMaDmJDyjOGbx5Og8c9NW6XlmcyTsWc7ZPgPL0HprXDHgczgBvLrjUS+3WKz0QmkRpp5GEdPTx/HPIeir/AFPgMnRL9y7drlZ7hQ7Nu1bJ6g8a33C6xWgQysXaoZsQRRjmeRvJR4/yHjrmjins14nsloqbvV0tLJTMGlljo5xK9MCSffUeAz1GQPHXQ1ktk0Ur3G6us12nXDsvwQJ/7Ufko8T1Y7nRSsqoaKklqank7mNGL8/wlcHmB9MZz6avs702aoQJB3/qqLq0FymToRt/dcU02HoQh8GOsoT7skJ+JDzL/Ua8QN3lT3dOjNzy/hooJJzsAB4nptq9+zXsc9mmjvHGkIEuzwWptyPJp/L/AOX1/ex0OsuLlu3RncNZxplbysiBXzsVsXEEdoq6qarmt1jrAJEjVfx5iPzxk/3YI25up8MddWRcuGbNR2Kpqp446OenRpxUoT3kTqOYHnPvMcgZyTny0ekK8rK+MAb52GP9NUf2g9qaT3umorYkVyoKORWqWlYhall6KCPyg4JbfmIHhnOcZdcvnlKSI7vyedPltt2jICzPvh2VbkM0lbY6Spqo+5qnjRpE/ccgZH3OhdWA1RTQJGr1UrYjBGeQDdmPkAP6aA27tZ4YudIy18tRbZ2X3lqIyy59HXIP1xr1D2hcIW9pq6a7LVVUo5RHTxPIyqPyjbAyfM+Wgfk30rgtnyo8XjPRyFjzpxu0ci280lBG7SSjlJUdB4knz1zn2rcSrcp1s9ukVrdRthnQ5WWQbbHxVenqcny0W4/7VK/iGCSgtMb222OOWQlvxph5MRsq+g6+J1X0cAiXvJQAwGVQj4fU/wCmnuGYYpn/ACPb8BypNf4j0qeia24nnQ1YOTlRup3b/T/zz0UraKSC4wwSj3kRZSP4lVh/PWUtGauOjeOOQtVVLU6keIATP194k6ZZMVXEdJWlSsMcbPLKxHKRGWRB4b7oPXrp0VRSgJJE0mGTvqpT4E4A8hqeZe5pp5FP4hXu0+bbfyzqKwkgnjp5xyvCe7xjGOpPz19qmAkhBOwJc/Qal21wiDWAhHWFfyjJ9Br0c5yDg+GtVAsk7gRrzTztsPIaMvU0doT3eSeqHWRt1U/4R4n116uUfVDXUMffo8UuzA/mRx0YaHTcTXKinkp5aOkLJ4hWAYeBG/Q6Ctc6ypPO0kyr1G/L+g1Pr29ssUNW+88Ends3iVJxv9wdFWqkFYbd1Qrf91ch9xoHo1RUpeNatetDF9HYa3R8e1Kf/lHX+CoYf00rddfCcnA04c+GLEbD7/uujErn/t6D9U4x9o9Sm3d1q/w1balRdqVWoGJ7suPKqJ/rpDRcZJ3PnrZTwS1M6w08TzTOcLHGhZmPoBudBK+F7UiVaVYMSuOY8hVhRdrFUDk1t2HzkDf11sXtPDf3ldcP8yBtV/X22roJFjuFFPSuwyFniKEj0yNRTHGF95R88aCX8L2MZgRHPSKtTir45eVWcO0alcYaum/zUwP/ANOti9oFCRvcIvrRrn/o1VhijIyFBHpr53Mf7uo//Erc/Sft+qn/AOWfO4Hr+6uleF6lmJruILfAPFaWIyt99xopT8JWGOMSV9fdq4YyfxBAh+2q2s9xvfEPOtLdO5CbssUYQgefQnw89Sp7DRFh+2b6Z28UMplP2BbWbdtr5f8Ay3EdgH6A+9VfM26TDbc++2afpLrwFYTlKGyJKv5p3NVJ9t9QK/tnoKZO6t7VTp4LTQLAn32OlCfhW2y0c72+01k2IjyztGyKD5nJA1WyvJEevkCGHlr1vgVu/KnFKWRzPs+tTcuX2wCUZQeyrLuHaxdKyQijooVc9DNI0zfYYGhdTfONbocCrngRvCNBCB9euovCNdKkc4Y08KMMB3Ut08gPHRiR5KhGSJqud225mIhT6AbnWlsvhpkgKbaAHM6n8mqOkfdEgk91FeyW1ST3+5wXZmqa9hFCXdy5jiYsZeviQnL8jq8aKFYblVRKAIzDHsPDdh/LVMdhMfsnF96jmOXaFWUnP7+Dgn+Iau2m3udW3kka/wDUdY3GwUXa2uX9U/w1JSwCd62XGf2WjJXZmwi48P8Awa+WuBI6eOTA7xxkseu+vF0jNRGsQ+LIx6EnGftnXqoleFoYIMYwNzufIDSWmQHVgVLiDAMz55mOceQ8BqAtnpv2v+05QZawKUR2ORGD15R4Z6anSzJCnNIcDprzEHc95If4U8h/rroURtVZE6mtyjVK9rHEdw4kvicF8JwTVk7HFUIN8/4CegUdWJwB089XDdEqJrbUx0cphqHQqkgGSpO2R6612e2U1qgaOkijjd0WOSRVwzqvRSepGd8eJOTvom1dbYV0ihJGw7eZoa4bW6jIgxO/dSb2Xdm9LwMjV9W8Fdf3UATqPw6QHqsZPVvN/oPMvklRFDFJNPIscaAszscADxOfvqFfrhSWu2zVVfPFDTxqS7SHbHTGPHPTHXy1z9xzx3XcQBaGnQwWpiy93nleUJjBfyXJ+HfPj5aIQ2/iLhWo6c+A7qq/w2TYSNz5nvo52h8c1l/nhorZBOnDs3eo06ZVqohTgZG6pnG3Vvltqm6WEmZY8EkgEFfBsdDp3UioujpI6pTQGKSJANiSrZY+PgPtofwzbUeC9VVTEc0EKToeclWnzshP5skk4HiNaRCW7NqEDT7nak6UKvHhmPPwETS8GAGS+3njP8tfZHRMd7KACAw905IPQ741YvZbwpaJ6hKm+rFNVvJzLTzn8NEGeZiPzMSDgHIAHQ52tjjSx8MzWsxVdqttUO8dVemAiljjxlAjKM56ADpnqMauVchKoihOgOtcyxToih40IHg77n6Dw1KulLUxBKXlPtbEFlBOQSMhc+YHvH+IaLW/hOpud9q7VRVAk7tQ8E/LheTIbmbwB5Tn0xr5xZUe28TXKWzkOH7uNXWLPfco5HYHwBPXHXHpqJuAp7ogdhJ9I89fKjG7Qot+mIkqgD1nTvAooaqOgtVGIljjUqEhAAdiXUBpPQFAf09dRGWONaemRYnqHV5WHdrnGSAf5/TW+70klIlqinm7poEBDAHmyqjZR9wfDGdBKvnXnrEVAjZVJWJ7wAQt8P8Ah339QBry+sdOVSt/8aZUOIFaOImp6j2K5UpUd6eWZAd1dVxsPIgZ0AqZDyrk7mMD7nJ0wOrmyXdogoAkiRk5cli3Kcjy3X9dLgxJUxg9ABn6avQZFAvpCVwmiEM3sNHld5pBy+uPIa+QwBW76qbL/ouo4mAczsOZj7sSf11vSEnElW3M3gp6LqdU1PiudHEMLRCc+LMWb+W2iENzoLlSS25VFFLL8PMvulsgj+WhlNV00ZBMMkrDyflUfpqf7baqleSroWX/ABBuYj69dSBO4rooTUwy087wzpySocEf1Hprwoxo5xFAs0EFfTP3sSoInbOSB4E/fB0EiV5ZFjiRnkc4VVBJY+QA3OtfZXguGc7h1G9VFOUxX1VaR1SNWd2OFVRkk+QGrJ4S9is6RU8QqKiZwf2j7KAk2fyxozYBXcbDr1OdsBuHLY1rjmmuEUtPc5laKGGaNkeKPGGkwwG5zyjyHMfEaI1FXLUUq2+uqpTboH9rNKsYHI59zvO8HvY32Bxg6SYvdLuP8bJ6vHXs32O3Dbvq1opSZWJr3c6Wv4khpqGSoMUcHMSjKZjE2TsAPH3TnG3xHSxcOGblCS0MSVkSKBzUzc5GBvlDhxvk9NMFgZ6jngtlQ9M1PhijKGV8k4yx35uu466JXK7V7yPDeEgmqcF46rZw7YxjmOGGPI56aDbffYIUkAj8++0VX0iCSBVf2yx3S5M5t1BUToMqeRce8PAZxk+g31AkR0kZHRldSVZWGCCOoI8Dp+udKbfNJSXJpzcVRHiiVO9D825JYH3cDfSNxTUT/tuoaWQvI+GZs7nbYn1xjR7WIlCcxAKTtFcQ4lX00a4FnpJbg8bW72ssoPciXu1YjO5OdOL3ZoKju6Q2u3uhyFoYDUyZ6Y5gMH76g8Kdml/pLg1RPbIqiiKcuaiQQrnI3bPh99PtNZ/ZU5Ki+W+3r4wWWn7x/l3h21kXsWsGh1QFnvJA8BPrT1tV6BlBydwEnx/VK8lHd7pBzTpdJAR/fV9QtNEP8o3P30r2/gSsu0a/s1JZZDkHCcyZBI2O3lq0KluE7Uvf3FPaZB/xbxV94T8oxgfpoPde2C308Qp7aZpEAwqU0Yp4h9euPpoYY3fvmLJqO4QPHUz4kVEttpM3KyrvMmtXDfZleLfGxuM9qokZsh5nLsBjwTxP10zpwtw3TDvbrV1t1deu4p4R9sbfXVW13aDe7hn2FIKYHoUHO/8AzN/poPc7de7lRirus0zo0ixj2iU/ExwMKSNvkNMl2+PXTc3Vx0aRwTp6j/8AVDKxS3ahtvXlVm2/iG21XaVRUFjt9HR2+Glnp1en375/dc5PiBy4z551a9En4s8nixRfsv8A31zn2VUFTNx9BIkLpDb4nWUMMd1lSqqfUnOujaMn2XnA3YswH8v5azGJMpt3EtoMwnXiTqd+/enuGrU4wVK5n8V7psyTTSflzyL9NbEQNM8p/hX5a8KO5p1jQ++fdB9fE/zOtyKFUAdAMb6WxRxNRquMzyog2RN2Plr1FWLJOEVSFP5icfpr3OrMndxbFurHwGsjp4oUJGAQN3bw17jXZEQa3B1LlQwLeQ1DvV2o7NbJ6+4TpDTwqWZ2/wDNz4AeJ1DSWqmdo7VBiNsZrJj7p/hUbn9NUJ2x39b3xdTWKmqpJ6OjlEUhQ4RpTscAdeXpk+OfDRtlaG5cykwBqaEunwynTUnQd9auKuK6riu7+0VpMFvhxJTwBshEbGHOOshB2HyA8TobUUqUjU80xWWmaSRkmQEl1blwVx0YYOV89jrXwvZLvd0mpLXRy1lZzp7yhQqhd85YgdANvDbU6stddYb60N4pqmlhldqh4juSMHIU/AR4ZB/dz01rEIS2A2gRpSLOpcrWZg7eB18OzhFaEZqE1FQZe9RXiEi9OVeU4O/7wJIHgevnqw7DZybPdLNB7I8luSOvoJXxy1K8nMObwJUDm2PgdVnaaxI5JGmiQwzxZWM7h+hZc+ufscjyLBeePJxZaKitQanSjmlkppThR3UgIWIg5yFVmXGfHQN+w88Uob5z3e9vGeFGWtylhKlcYitnDkht9w/aFVbK6stz1Dwy1dOxaan938qDIOTI+z7MNtuujlRcStIYYqG4Xq41CxyUdNNEyQCMsCJGKnm5sj4cjGMsdsaqygkmprsOWrmiQOhQc+A7YB5GPQZG2Tttpt4oZks7Kluq7TH3rTyyNKC00pB9xQGOctgnwGNMS3EA0qU7mUVRzpy7PrGtHT3ua4SLDSpI1uJEqyAgkBADn3snkXPqfLQ+z8Lrw3dprhfEja4yLK9LSPJkRRKWyz7fD5D8x26arzhK/VFirTUGMVlEkqyyQSOe7eVQeWQj0b79NOg4qiq7TJPVSPPeq0qaqaf3URIzzIuevvHJKAH4hpNcWdwHlkGUrj395PHQDjTi0v05EhY+jbs/vaKFSEzUbyXCfmMkeEkZwGOZAxYg4+LlIHhsSdhofQ0bXeucSy5ijgMlQHbm9mp1VveJG5bJP3HnsNus8lU0lVU1DTvj3WVQhVMYwFx7p26eAU+Y1ZnZ9YZKiuaGeut9K1YhWaiMHM0qmPpIwZQpGxC5yCfMEBq9mQ2ej3oFkoDiS7sD79fSq6mqYFttRMntMNPPPCUdgARGpZAfU4GfmdK1zp5LfX1FLKFDx/h5Xow2976jf66tjiaxz2Ti+kpb77ItlqZ4kiEaFkCAH3Mb8py2Wzk75HQ6rLixao8UXBLivJWiodZgOgYEjb0xjXWXCVBPZPvu4+FRum0dGXEmet+NdOE8PGodNyxp7RL16IPL11uRS472oIC+Ck7D56JcKcPz8R1srCSOlt9KvPPUy/DEvh8zsdtF6viSz2CUw8OWmGqqU/8A1G5p3rk+aRn3VH00WZA0oBKQTqYFQeH7JWXubFJFKIB1l9nklH0VFJP6asS28CrDGvfVHEKtjcw2YKv2OTpI/tjf7nSq1TdaojJHJG/dqPkq4Ggtxqqlo2k9onL/AL3etn+eqHGnV6heXu/1RKHGG/45u/SrKn4Zma5pbobhTGmnRu8nutM9vEQ6YYkEOT5Lvqy+zjh+zcIUE/7JmWuuIRe/uPJyuwPRI+vInTO+T1J8Ncy2/i2/2/IpbvWqp2KNKXQ/NWyDp57NeOKynulQVo1kDR97Ux0+E5gv/EUdAwzuNgR5EbiXjVytgtpVPZtNEWzlsHQpQj1Aroa925OJrDWW6vanleVGNLKk/O9POBlHAIBAzgHl8CcjGuPIbhX0lwlqTK61LZSVXGebzVgdsemuh6ftT4dqEQx3F5pJCFWneIh2Y9BvsPnnA89Qq7saoeI4UqKG7JRcRThpqiFwZqeR2YscFRzJjOM7g4zqvB7tu2JauwUA7TO9WYhbdIekZIVziqetvE0YMUFbTpBAHzzU68oGfHA/+/rok85nuUEjmF4A3vTrKGEijOPd6jbr9dQONuBr9wbWCC/296cOSIp1PPDN/C42Py2PpobwooS+ITseRh+mtOu3Tl6VpQUk8aTEkwlXCnP2qSCCGKiaC3mFGQT0Tc0tSG2PPn/Dt6fLVb10zVNXLL05jsM5wBsN/ljT7d5BTWurkTCtyFQQMbnYfz1XynGfnqpDOb/HOgqCUJRqkU6XftBqKyQsTU1b5+KplJH20EreLr3VIU9raniP5IByfr1/XQdY8jIwB6a2xRsxwgLH5Z1UxgjQiAPKiXLxxW5qK/eSuXlZnc9WY5J+uvqRSZ5kB28tFIKFubLEJ8uupkcMcZ98CT0b/tps3hP/AG0oUXDZME1DtdXcYq2J4VLPEwk5mUEKFI3J8APXTvVXi6UdO13vC1cjSI0VtlePEGcfiSrnHNyq3KpAIy2c6dexnhumraZ77dqaJ6OFiKSmkUFJHXYyuPzAEYVTtkEkbDSH2w8QVfFHEdwqpGIpqVvYacO2NkOWIHqfl4DSS6vGnHlWTPWCfqUfsPzRfyIaAuiB2aetWf2H2kU3Ab1RQrUXGVpTnqEX3UH8z9dWVToEgjUeCgaVeBbjTS8PWmSlkVqVqdFBXopCgEfQjGm1txjz1gbpxTjy1q3mtgw2G2koTtFeE9+Qv4D3V/qf/PLW0nA6E+g18RQqgDYAYGvYGqKma+KDj3vsNfGHOSDjlG5z00O4kvlFw/a5q64zCKCMbsQTjPQY8T5DVE8Zds9ZWo1Lw5E9NGdvaZQO8P8ACvQfM5Py0VbWT1yf8Y058KHfumrcSs68uNWB2wdosPDVskttqmV73UJygqc+zIfzn/F5D6/Pnbh8VLVEk1PzPJzBBjc875Ab6DJzqFX94797PI8s8hLSO7Esx6kknrpn7McT8RR22dVajuEbxSoD7z4BI5T4NnGNadu2TY26o1O57fY2pG2+bu6TmMDh2cvXenjhviCttEFT+yqapqKyGJAtHOVgd1B3lAAyULEsRnJJB6DX02C/cWcRVlp9opqKojpjdv8AfZzM0aCNVdOZAdxk9cZ64zpXjvcsViqLYbVUz1VwZ0ZpJAWBBwp3BYdN9wNtOPYlTrRntFrhK0rUdgeFXO5DuMAZHqui20gnNQTuZJynegHGPZleuEOFbbf7g1JU2+rMao1MXLQq6cycwKjGf5j116j7MOIZrpV2Wp9ngu0NnF5jpSj/AIqEZaMY2DjOMdCddR3C3UcVfarZIDVUtxqaemq0lYNHFJSQCSKED8rOQDzeS48RoHZr5Ux0VHx1xXSLTcQUdpuRnpOjtSrUqUOPTGBnrnV0CqysnSudqXs0qa/ifhm0teKOKp4moRcKcmCQrGrAlUYY6+6246Y9dQK/ge+0XCd3vtzlMUVruP7IjhlDu5k5zzcngAPM9emr14j9kk/2nezv9l8vsC2kSU+B7vIVnZcemCNEKziWm7VOFKenttIkcSX22pULy45pieefPmBgjPjjXqhVOXHsnu1pvM1lqblQ81utRvTMyS8skPOfdxj4lOTj/EdZeux3iej4xtVhaqtvtF1hlnop+8kWElASyA8ueYA56YOdX7xNSftO+w3Baykrnq7XebU8tK3OqqwE0KE/vKuQR6a12+qluN8iqbkO7o7X+ybtQ1bbBXni7mWHPkw3+Z+WvRNSCiNjXO9+7K+JeGpof2i9tbuK6npp5UnaQQtKQY2kyuQjdOYZ328NbRY79wzxVdKQxWW5X+nqgJY5ZwRysvM/KGK5PvqOYDIyeXV1cKf2PoeK+0Dh2Ourqq0CiVrjHXFmNNLHO6vykgYVedWBGcYznVaf7SVuFt7YDWqj1JqaSlq1jDcomkUmPmyOh90H664RIgV7MSZNRIZZOIb/AEL1EMD0ySri4SyMPeOVZWQnZMgDOMnY597Aqfi6UT3yaVJjUA4U1GMd8yjlZx8yDqxaWWp4rju1wgghS90tNEsKvKPwxzMzsNlBIXfGD0PiNVld4le5P3BJEi97jGwzvgemhLYdJcEJ3AAj19Z9KYvIU3ajNxM/j34dtMnBN9o6GyXS1XhJTbaxl55YP7yJsDDY/MNhtr5XcHTXEifh+4W+6R46RzCOX6o2N/qdQbpZf2ZYrdMxJa4UZqTvsCHOB/y8uhFLQVaU8Ne9LOKCSRoVqDGRGzgZKhumQN8aMSoLEp98KXqSUHKoUXPCnFdHGYxZbiFJzlIC36jOvMHBvFdY2I7JdXz+9AwH669W6W5zSJFbJa5nd1jVYJH3ZjhV2OMk7DU/jey8ccJvCnEyXWjjqM9yZJyyPjqOZSRkZ3HXUlAgaVwZZ1rIuzi7Qp3l7qbdZ4fE1dSpf6IpJOjUTWnh6y1dJYWlqampiK1FwlXkymN1jXqAfM6rMO8sy947MSw3JzpxqGCW6Qnb8I/y1xAP8q6pSf4CKYeHOz3ieayR3ClFBDzoAtNNjndDjqOUjxzvvroDg2wpwlZ4qGluNbV1AH4tQ8hRSf3UQdEHQZJPy0AtNVFHFb56Z1eBwgWRDlSpXrnTTV3GmoaWSprpkhgUjDE7tkDYDqT6DrrHXWIv3H+NXPhWobw5liFjXStvFk8V4sNVbb0FqKKpgaN0cdGAJWQeTKcHPpri2jqpKSojqYwC6jx12Dbg92jmlu9HLDSTgxLTMcSCEggk46MwJ28Ntct8d8MPwpxTXWaaVpI4SGgm5RiWFhlH+oIz6g60Pww8CHbdapmIpVizIBQpAihdzvVTcIVhZUjiB5iFycnwJJ8vLQ5UJG3TUkUiMBy1EWfJsrrctvnI9wRsPMSLrXW7KETJpT0SzsKymoUwHfmz5dNNNp4Uv11pmmtdoqZ6cD4wnKp+ROM/TVi9mfZ1TVcBqOJrRcUcbos7iOJv8oPP99tW7b7XR2ynWnt1PHSwL0jjGB+usrjfxxb4Yo21ijMsbn+PoZJq61wldwOkeMDlxrnKl7PL+zu10jitFJGCZKmscKgA8sZJ0Fvlohp5qhbBVtd6aGLnkqoYWCofHORsB89dYurHARYyT1Lb4+njpN47uNitHDN1t9xuUMEtVTSRJAgGQxBxiNBtvjc/fSix+O725dgtyo6BKdtdzsTI/wDsB2UU7g7TadDpzP24D0orw5b4rdZKGihT8KnRFC/vco/qd9cpTXkG9V0VejGgqmZJ4wN0JYtzr/iVjn13HjrqnhG7QXThu316OOWaFZD6HA5vscjVFduXBxoLq99t0Z9iq3zMqjaKU9fo3UeuR5ahg7wbfW259SvuKZYq0VtJW39I+1ROBeJpODri9uuDd5aKjDiRN1XPSVfNSOo9PMHV8WK7mYRoxWSnYApKGyMHpv4j11ynZ62OaFLZX57lm/AmG7U7n+aHxX6jfq3cBcYz8OVqUNTU+12pnbmSJC/dDf3k8cZ8PXoDo3EsM6aXmvq4jn/dD4diIahl36eB5f1XUYUahXav9ggZkRWYKWJd+VVA6kny0gR9p1jihHd3KdvJBTSFvty6RuPe0Sou1O9sttPPAlWO7eSUDvpVO3KqD4QemTvvgaSMYdcOrAKCBxJ0po9eMNJKs4PIDWiXCF9rePOKrjW3ZYp7fRxlaSHu8RxlmxzcpzlioO5ycarDjektdPxVXx2aMpSRPycvNle8HxcvoDt9NWPbapOCOy72gL3d2rndVQ9RLkqPoirn/wC+qhO3KCSSzAZPjv11oLFuXluJ0QOqB3bmkt6vKyhtWqj1ie/YV8kTvJpGPwRKM/U6l2aOdqGplopWjqaF0qOdDhggJBKn0JzryEUq0XRpoub59ca+cNS1FHV+3UTRNUU7L+BJj8RWOCMHr13HXfOmLwJQY3oS0UlLoz7e9fDerL4rIukEd2o55pK2OFYLmGj5lDFVIm5RvhgRv02Odb+Bbtb+E+zfjA3Dne5XWeGkpqUDDyrEQ8hJGwT3sc3qMA69SVbcVWma82CL2K609HyVFPGCpdUwQAOjqcAgEZGCOhGBNLVWyZokudCI4a4JJNyvhopAdpFzs0bKPh6A56baU2b6mkdHExpHEf1vHZTi8tm3ldJMTrPCNvDhThwl2p/2gvnFn7YWO1i79zX0Do5dKauh5VjOT0zyrn+Ejx0p3ntP4mvl04mqa6koDNdKD9lyRYc+zwgnKxjm685ySc748NK0dGTT19QI1eFlkRnicMu52JAPMASMg4xt67CaB1mMkTSrDDJIEabdmjRiOY7bkenr66bg6TSMoGYhOtXHwpdOIb3xfar5CLLSVllolt1M00UvddwEKqzLzZz7xXr1O+pnAMXF3BtFdIrObQka1JrpfaoZWIwpAZMEEALnY75bUDs/ns12qivDlU9BdQhjejuG61hA+JGHwk4wV3HQ9Rpot9ReJ761HBT1CVbFzUzVbHlXLfE5P7oPTxwAM9dDLdWCYqaW0xrSHwnxjxD2e0y2qlt1BWxS1TVwafn5w7RmJ/hI90jmHmdaeIu2K8XLhOy8PJbqKmhopKWYSwyszyLCAUVs9N+Uk+Y1545uHDHfVlFRVtVVXCTlb25V/AiMRJWIY3Zdscw8TnVfUsYnu6QOvdx/3YRBsCRk9AcepwdEIVmFVqRFXnB2x8O8RX4C8WKKxLW0tXRVlVDyyrL36KFMhChvdYZyc4zpd7R4pbz2W9m9574PVUsU9pmdXEnvRt7gJ8dlJx459dVzRUktQstJTU4mrC4WONNyGICkD6bfUnTbwzRyl6i1g+0WmOrhmrYHYomY8hpIz0UhC4O+6kDrjVLtwlsHNwoxqyKylQ1B9/iptopI+HbdQ3q4Emsnilp6alBBDgjDzSY2VVBOqyrpS93kmZizSZYDGOVfyj093GnbjbiCfiStlWip+eh5WgpQgGIoFwPdA35jjp/PfSdcow16qAAByyCPGc4wmME+J2317BULFwhxzRZI8BOg9fOisUcBZKW/pB9YPnEetEJrkKyw0FBK34tHJKkefGJ1zj6Mp/5tX32cWOnvPD3AlDUXVEtFupae7yWs0/OtXUPWSpzs52UBiEx1PljXN0qiKpiOT7pX9TjVudncfEly4G/ZY4h9l4Wd69JkhgVpqdoY1mVSxGQrMQwwdsN4nTO9YSw8pKNpnz39aSBwuAE1atvjmaxRSyUMNE9yj9v4op44hEIozRzBZGXqn4kQYEYw3z1XX+0LV09JwwtM9Sk1VxBc47/BCGyYIDSohYjwLuW2/wAOnOr7MKKuraSsvdw4ku9XU18dBcatqwBamMTvAysi+8qLyRnOSPeA67hTraa23Ky8a2GyWzh9b5G78qFpKuOSmhgQhKWqbcSxcrMV2BJPgNC12ueqb/1EeenMNPApxVGCmYErPJHEQPEMwB/npHgGZ48eLDVgW+imuN1t1HTVBpppahOWZRkx8uWyB/l1xSsqFK5CptpzLA51clJwzSQSpS2eae1rsOWBsxnr1RgQTt1xnTVaeHqWjljqZ5Zq+tUe7PUEHk/gUAKvzAz66XKCpvFLUIr24XKRek1NIsfNjxZGI5foSPlo9DBeq9AKyaO10+Md1SsJJiPWQjC/5QfnrDKKz9ShHOdf3WzXkEBIjs96UVq6lIYpnDp+CpaUnLcgAySQNycb41yh2j8VniziuouUUfd0oRIIFf4u7QbE+pyT6ZxrqM19p4Woe9qpRFRUg7yTnJckeIJO5ZumOpJ1x9UUsnfSPFDyxliVXIJUZ2H0GtN8K2vSLceSDppNIcaeKcjZPbWhZT4ofodfe9j8cj5rrEikdyqxsWHUAdNb1iCjDxSFvnjW2CDtm8xSWVRMV2pURHuCPaZIIkHvOGGcerNnHz1V/EHHVBw7JItn4hqrrKAwFLJGs8IYnxm2bb0LaqbiLiu8X9ibtcJZYs5EWeSNf8o20tS1yDaIGQ+fQa+f4X8HC3E3jmaf4gCPEkSfADvpw/fZvp0+/vzp/wCKe1XiS5xiGGWO3QuMMtJkE+fvH3vsRqt6ioaaRmd2kkY5JJySfU6+PKZ5F79iV8QowBqSslPEgMQUk9PP/trbWWHMWiMjCA2Ozc++2aUP3SlHiatHsOulZ7PcrdKheng5amMDPMhY4Ix+6SB8ifXVtTR0t0oHhqESopKhOVkbcMp/8+h1RnY7fRauM4mr2EdLXRNS852AYkFP1GM+uuhkjpWKoEWJnJI5fdy3iPn46wPxGwLe+VlETBB8K1WDvF22AVrEiudOLuzG52a4ST2WmnuFC+e6MS8zx58GXrt5jr6aXpOCeJaaRZpLNWhcAp3a8xHzAOQddbRwRxAnHTxbQ+trFl9yFVI8XI3Py1W3jj6UgKAMVBWDsrUSkkVzPb+GuLK1uSK33EA7c02YlHzLEasvs87PoOGPaeIeIZYqmtpImnVQcxxEDOcn4m9eg1YUUbSOEjUs56DVc9pvFdPWRx8M2iVZqd5gK+pRvdcjfulPiMgcx+nnq5F7dYirokCE7mOXHWu/+OYtYMyo6CedV3xvcTcEoxn/AHeBe6gHnjd3/wAzH7AaTZGLVMaJufADzOmLilwqUx2CgN/TQK0EiSqqAPeiiYqfInYf10+tgA2AKUYojo7ko5R9qJVUQ9sGPhhiX79BqLaadZr53IyvehijKcMjAZBHqCOmttbOYjHNjmhniCN8xr5w/SR1U1TVzPUlKKNZQlLjvpGLBVCkg8u5BJwcY6b6tXtFBNqyKChwqyOEKWvp7lFX8NVaVXf8i1Xsb4LMRk5QkYJIOCPHHy1P7SaikruIEtkcEb3GN1hWoE6RsYsBgvKQAr5ZuYeIC6WbbZ44Yq+4TVhtVJUU5K98nKzleVSCBjfnPXA3U9M4EumrVquD5LlTGmpqueR6KZ35gJfcB5o89DvykZzjGMdCqRZD5gPKMxptB8T2U2ucQDrQQhMTqfZ8++gvEtUlFQLSxTxymECDm7sRyqwySrquQVGcDfqT16Bcthioa2mevp2KcxLflByBy7+QPno/ZbHcr/WU89VTyPDI7RRwyEkvyKWIGfIefXpnUe4U8b0BDcx5jnlYcu2MA4/Ljb06HbTDpElWQcKBQyQjOdzFNE0VpmpqilsV4anhqJknNBJSpLUxvseaGQMB59CD6ajsslxElvhmuCXKESitr0YubgoYBlAJA/DJHU9M9NKHCkcENwoamslWCm5yHlYEqrA+7nHTx31bl1q7AlmZnltUaqpDSJUc7Sc5POQAMnPLkjxwM6gQEHQb1EqK9ztSrV1vD60809fcY7rVR0600UdLT9xDAnjnPU4XHug5J6nSJa5e6uizuoLSczgSsceOS2PADr541lTRLHV0wdSUlZ5PfGCUz7uR4bYOPXU6ahaakLUUEk08LDmYDwxk5x4Hy/lvqaQlsADapwu4knU+/wAU1Vte9Fd6CsRKsUUuUYtOAShHK2ABhcq2yjwAJGmviuOOuorTZ+HbdHGa6meomCMzSGNmLe8duUMAuWI32xtpI4aie+2iqgjo6mpVEzzU9PzsJABmVzj3R0HruW8DonUX6qNjloFeRxAeQVoVWVuUZdJGO7qm3KuMHfqANA3lqpxxDiNwefrHGKIsrsNIUhWxHv8AVQKxVs1I4LCkkeMU7TEhzD7rcqJy9chclz4H1GkqgVcwkAgSTEjJyfhxufmdGL7b6hqWpaatpZ6ynTnlp+9JkijLbYAHJkcwyASR98CreglqUpR0EBBYflJ3z98aa2cMuh3cyD5UFcvKeQGzoBtW2tpXkqEiBAdxsD4YOmrgzjiHhzhzjK0VSSul3oR7IUUHu5yOXJ32BRmBPoNKkcyxT0tU2SQeZznOcEZ/rqDdou6lQdQuUz8jt+hB0wxRWa5JGxANDMIhkHiDB/H5q7rr2u3KqtVRe+HOFJoxDcCJbrNzOscckyT+z+7gDndRk5zjAHXW2Cq7TL/dOJrHW1lu4TSW2NXyUMsMdOhhwRiLAJUsCQzZz1ydKNlmW+cAjh7hriSls3fMj3K0XOoEUVTMmMTwzMMDmwuYyVwV2yOm/iCpgtiVt242v9BxVxTLRmhoaSnlFVFTKVK97LIByZUElVGSWPMTpdUqqugXmrYF83GrG4Xjr5uKLb+yjTipjZ5T3+eQqFwQcb/m1X9mXmucHoSfsNWPwTGzX6SpiukNvlpIOZTMVKSFmwVYEjIwvgc9NUXSsrCz2URaJzPJHbVv2q61Mczc9nuJn3BWFBIh6dJAcY28caYIJLvWOrTRQW+nO5Xm7yY+m3ur+ukOycV3W43E2uyGwSygZkqfanEaDyXmX3mPkObHjohLd7ZU1r2/iXi+hhEW0lJQyPGrHxEk53Pqq8usi5brQSMmsTABUY5wPz51pV3rc/VPkPX9UD7SqO4cacWUtnsckc1Nbos1DtKBHHMxPXfdgoHQEjJ0iXvgPiG110NI9A9U8ql+aizKAo65OAAfnroC1cK8NUklPW2q1UCSLl4Z4kyd/EHRmulnho5mpKf2mcKSkJcIHPgCTsBqdt8bvWOS2tEDIBBChlObmTJ/H5pW9hibhSnXT1ieGunlXL1VDHY5WoKynelqAAXVirk+WSpOorSUrHIkg+ui3Hdq4rnr2rb1ZXpo8kItJAO5QdcApn7nc6TVkQDDQhiPEk6+rWLwumEuFSSeOUyJ76COKusnoygQNpEfahz++cyOXI8+g+mvJy3wgn11uiizl5Udo+nOOinTZabRRxxrM+ZmxnL9B9P9dSQ3IhOn3oa1tHLteVPrSvT2+pnj70QyNFndgpI+3jo3T2qmEUbwTd7MTsSBybdcg9APHRx7hRqwj70E5CjlBIz4DI21Aqq+kguFVS1xeGN1jEckag8uMkgjxBPl5DUblXyzRUnfamDlozbtlaVBZ27j4GhNyADGNQTGerEYLH+g8h4fPVl8G9plKtuSg4p7zniAVKsIXEgHTnA3DDzHX0Okju6BxmK60jL5SK6H9QdDrm9FSQl1lgqJPARAkfcgayt5aovEw7r28aGt7ly2VnbNWxeu0jh6li5oKyrrgP8AhRo4T6lsaBy9scb8qW+yOznYGWcAD6Af11Ts8rTHnlOF/Ko0z2ejop7fFGseKqReYu2R9seA1CxwC2eXlVJA5n9RV72M3MSkgdw/c0z37i7iO6UMiVdXBQ0rjBp6U92ZF8mfPMR6ZA0nmWSjFPUMpVEZWTbAOD0H00TgtjUlbF7vtfMeSNBgHmJ22Oo/EU/s0j04dJKnpJIvRB+6nl6nqdaJ/wCVw9o2zKACobDlzJoNlNxcE3TiyAkjXt4Ae9BXniaNaq299FgrGQ6+qn/wagiG329BFNLOKlkBk7s7DI6YxrVaq1xyRMhlSNiY0AySfDbyG51PmhrpgWMTRg77SKraRstlCYNFYjdJunQ6kRoJ76jQtQSU5p1nZ4z0SQYYfI6Gn2u0VJkpZ5YuYFRJGxUkHqNtbamiTJ715Y385PeH31qJnpV5Zx3tOfHORqw0BTHwjcVmpHoqqmFwR6pHalkYjvFCyEDmHvY5yCcbnRe9VQu6cL0s0US0C0Z5KWilEJSQnB5Q2xk8cfm8TpFps09QlXQszGNgy4blZCOh1Oiu5WohDFWpo3du5dQBhwcrjBwdzhvDOcaqKdZqwGRFWnxPd5G4Wt9La4wvsAZI6hYjmXbuwyvkFScdGBzgbnBGkKdjX1j1NIYnYMxlBOwUIF5T69TkeO+ixutAbdUQyPDJDXBecCmAqWw2RIy4ChlHMrYYBs83XOjtytXD9VDVPTsbNdKoqI4t1pmKgETI7bqDsNyQCSCd9AJAs0kBOhO4131148TTJs/MrCVGABqCezh5D3rSDYxT09fV0VdFLJRTqV5TgNnzHhzDGR4beujlPwfa6eaOoe4iriyJEgFMYzKNzyl8kAYAzjPXUfiey11quUENVCaWsTkdGkHuyOPi5c7bHPp0x4a+ycb3WspqigenoaSndVBkSBQ0WB7xzjJLePz0WhzOkKRQz1upteWg9TWe03CqulRkoT3aso+EHOSPnggeWfTVm8K256bh+8saWnhWWSOGmkZHd5pJAC+AfjHL4Aemdzpe4fs9FRW16m808jMiRCgon901Ln3ixXry5AHrggHrr1X3KtmmiraqeSGIYctMqqZmZCH7vGS+CeRQAVHXQjs3ZyJ0SDvz2On2NGpPyKJOqlem/wCdu6iHBlbVQ1l7slZiippLZLJF7JOFEb8xYPkE7nG4J8PLQeSwfsi0U1PU3al7+nqRNF7ICsvLJC7o/eHbl9wZBGdzqBwRQQ37iSC3IDbYbiTRJ3RBaOPBLE9OcnlwScDfRq99n9dUV6UlkqYquKoipqnkkIDIsjGIHKFkZUI3YEgc2pPXbFu70Ti8pgH8b0tShSkyBSLNdqmvaqLJTierA9pqlTDONiRj4RuN8AZxr5SzQwQPFBvJJsz58PnotYuGqeqor3XXSteC2WoormljEjzM7lF5QxAC7E8x9NSoeA7jU8PvfLfPE9r7wKne5SUoZBGHK4xjmIzgnRBvWG1ZVKjUDXmRIE84Iqvo1HUClmoXkgWJhgqjEHwZcddeKAy1qJSlFc8yort4DfY+fp4jTz/8N7vUPU0iXGzvUU1U1GQKhgDKEZ2jGVxnlQny1rtfZteJKlVirLZhngELidgJzLE0kfIeXxAPXGprxi0eUC44NAPLautsLSYjQ0h1dEaad4pg8br1BHMPnny1rjpWkGUbmXzVSf6as5ezi53qmo5LW0Q5qSGdmqZAoDylwEBAP7h69PE6H1/BsVt4Tkuwqqj2laOlqWgKry88s8kTLnrgd3kfPVTmJWfSZG1zJAjiCTAmprt1AmBpSjb6eWlkMir7+CAXGw+mpHswlYll71z1Zhuf9NHZ7TQ0VNwxUV1XItPdoDPM+CfZwJWQ4A3bZc6MUXAl4qrfaaqCCjEVxkjjjElQ6mMurMpcEDAIU7jOuqv7dsZlqga76bEg/Y+yKrDSjsKC0lFFhRIXbmBMbZ6YxkHbqMj5gg+eo80rWuugnpRmSNueNnjVl5h6HIP20wQ8FXGuQwmrpyzCjko2ppcwyCpkaPLEjm/KR9PLUao4AvUcSTQVtDVA91yCGdnblklMQYDl6BwVPjtsCNO2PiazUz0LywTtrxmP3Qq7JwLzoFXN2V33ibiCjFXeXtbUPKeQxACdj5lVOFHzAOjdRx3wxTy1UUl6pO9pge8RWydhvy+DH0GdUdTdntwtVRUrXVzQTj2TuXoZdpUnn7lsk4II32P8tabZ2eTPeaBKirpP2fU15o1yzO6/iMi84UYBJU7ZHh4HXz66wrB7m4cfU7lRwCEwNp7Z07tfKnTd3cNoCAmTzJq1uKO0CeOpoxwVJS32SRC8tJBA8jKn7xdSOXy5SM6qDiKy8X3q6y3G42G4NPUe/iOlIVR4AAdMeu/npz4HWG08V0ht3s5DS+yvJBnlkQnB/wDDvkatu58UWG01ZpbneaGkqQAxillwwB6ZGu22KDA3Q1h1tnJH1EHMRPHKO7h31JTHzaczy4E7cPWuSmqqU0gE3eTS74Qe4ifLGtUFQ8cKSLJEUQ7wtkZ9T56zWa+tpM0gzK3nepb3Y1biKRhT05GOVB19CfDXyaiSshZqWCR+X3RJzfpg9dZrNSkOjKsTNRSnraGo8FincEu0cS42LAgn6A6Cy1DsvIyrgfXWazSTEbdtnLkETNEp2r68ZESSMcl1J0xW9olt1G1ZUOUA9xF/Luep1ms17DdFqPZ+RUHTAFMNPNFaqGa4FT7Q6ladW/ID4/M/oPnpWp6KW5OzsxWIk80p6sfHHn89ZrNKWVl9a3V7k/bhT7FkBgNWzeiQkHxO5NGoIqW3xckCcuRuepPzOo9RW++EWoRCeiyRjfWazV50pPUaapIJE8PMB1aBtx/lP/fQubYmWikWaI/EmMEfMazWahXKiKokk56VxG/7h21ksoY8tVHyuPzDWazXK9XyKplhdGglKyI3Mj5ww+ujFLxNU0rs8gnkc4cATNGqSAY5gEwMEdRjfHXWazXIruY0Sk4qFTTQQT1EjRRt3pjdB3ZcjDKB+UHHhsD4ba1NcKGCJqiIIO/JZOYZZAMA5Hicg7D55A1ms1SWkgiKPaul5FTrA07NQPzWy48Vx1VNhZa95lDxpGZSFcEYDyMCC2FPKF8AMZO+VlqiaoqEkqHMhReRV5zsvgB5AeWs1mrgkAQKBKiTNSqG51dsucNxpapqethbmiePGUOMbDoNjo9Q8c3qOoq6x5u/qpqNqGOombl7iNviCKuF8T4bHfrrNZqt23adP+RIPDtjlPLsrwWobGh3DlxuNtnkms1VUxyOndyGLHKy+TBtiPnoueJL+9G9I9yqWgYktHzAj4+frj94c2PPWazUlW7Lisy0AnmQOFeClAQDXyC+3pamSVK6oWaWoarZwwy0zKVL9OpVmH11re/cQ20U7G4VSRwtEYXyPcMaFIx0/KpIHz1ms1NFsxm1bT5CulagNDWqLi29UMANNdaqN1iSnAyCBGpJUYIxsWOD1GToU3EN1qqI0EtfNJSGJIjESMFEZnUdPBmY/XWazRN9ZW7T8JQOB2G9VNuKKdTW6XiG7TWWOzSVsj26MciQMqkKObmwDjI3366nQcY8Qw01LCl3qglMUMIyDycgITBx4AkDPhrNZr1nYWzyilbYjfYbnc7b11bihsa1U/FN7pUgWC4zoIViSPBHuiJi8YG35WJI+epNNxTdIY0EdzrIuRVVSGAICyGRQCPJyW+Z1ms0xOF2s6tjyH6qrpV863txFxLcfxFuNS6goA5Kj4JO8QYx4OeYeuvsXEd9pFSO4VlcaZZxUjunCnvQxYNkdcMSd+mdtZrNWHA7It/8YHgP1VfzLgVE1ZvAHD1bc73TX6WiqaZJ5BUST1ChTJjcYA88dcDVr1lktVfOZ622UVRMRgySQKzEfMjWazXwzGLp351QSYy9UROwNa+1aT0Qkb61/9k=">
       </div>
       <div class="mock-main">
-        <div class="dots"><i></i><i></i><i></i></div>
-        <div class="mock-title">Social Hub</div>
-        <div class="mock-sub" data-i="mock_sub">Scegli un social dalla barra a sinistra 👈</div>
-        <div class="fakefeed"><div></div><div></div><div></div></div>
+        <div class="mock-title">SOCIAL-HUB</div>
+        <div class="mock-sub" data-i="mock_sub">Tutti i tuoi social e servizi di streaming/intrattenimento in un posto solo.</div>
       </div>
     </div>
-    <p class="small reveal" style="margin-top:10px" data-i="mock_note">Illustrazione di esempio: nel programma vero, qui compare il sito del social che scegli.</p>
+    <p class="small reveal" style="margin-top:10px" data-i="mock_note">Anteprima illustrativa della versione 0.9.7, adattata al tema scelto. Nell’app reale l’area centrale mostra lo sfondo o il sito del servizio selezionato.</p>
 
 <!-- ===================== VIDEO DEMO SOCIAL-HUB ===================== -->
 <div class="reveal demo-section">
   <h3 data-i="video_h">Guarda dentro SOCIAL-HUB</h3>
-  <p class="lead" data-i="video_p">Scopri SOCIAL-HUB in azione e confronta l'evoluzione dalla 0.8.5 alla 0.9.1.</p>
-  <div class="demo-grid">
-    <div class="card demo-card">
-      <h4 data-i="video_old" id="demo-old-title">SOCIAL-HUB 0.8.5 – Versione precedente</h4>
-      <video controls preload="metadata" playsinline aria-labelledby="demo-old-title" id="demo-old">
-        <source src="https://raw.githubusercontent.com/CarmniellLanimalist/social-hub/main/social_hub_demo.mp4" type="video/mp4">
-        Il tuo browser non supporta la riproduzione video.
-      </video>
-      <a class="small" href="https://raw.githubusercontent.com/CarmniellLanimalist/social-hub/main/social_hub_demo.mp4" target="_blank" rel="noopener" data-i="video_old_link">Apri il video (GitHub)</a>
-    </div>
-    <div class="card demo-card">
-      <h4 data-i="video_new" id="demo-new-title">SOCIAL-HUB 0.9.1 – Versione precedente</h4>
-      <video controls preload="metadata" playsinline aria-labelledby="demo-new-title" id="demo-new">
-        <source src="https://raw.githubusercontent.com/CarmniellLanimalist/social-hub/main/social_hub_091.demo.mp4" type="video/mp4">
-        Il tuo browser non supporta la riproduzione video.
-      </video>
-      <a class="small" href="https://sourceforge.net/projects/social-hub/files/0.9.1/VIDEO%20DEMO/social_hub_091.demo.mp4/download" target="_blank" rel="noopener" data-i="video_new_link">Se il video non parte, scaricalo da SourceForge</a>
-    </div>
+  <p class="lead" data-i="video_p">Scopri SOCIAL-HUB in azione: clicca sull’anteprima per riprodurre il video dimostrativo aggiornato.</p>
+  <div class="card demo-card">
+    <video id="demoVideo" controls preload="metadata" playsinline aria-label="Video dimostrativo di SOCIAL-HUB">
+      <source src="https://raw.githubusercontent.com/CarmniellLanimalist/social-hub/main/social_hub_demo.mp4" type="video/mp4">
+      Il tuo browser non supporta la riproduzione video.
+    </video>
+    <a class="small" href="https://github.com/CarmniellLanimalist/social-hub/blob/main/social_hub_demo.mp4" target="_blank" rel="noopener" data-i="video_link">Apri il video su GitHub</a>
   </div>
 </div>
 <!-- ===================== FINE VIDEO DEMO ===================== -->
@@ -690,7 +706,7 @@ html[data-theme="gameboy"] .mock-side .m2.sel{background:rgba(155,188,15,.3);bor
       <p data-i="note_p">Windows lo mostra per i programmi poco diffusi e privi di <b>firma digitale</b>, un certificato che costa qualche centinaio di euro l'anno. SOCIAL-HUB è un progetto personale e gratuito, quindi non è firmato. L'avviso <b>non significa</b> che il programma sia pericoloso, ma è giusto che tu possa verificare da solo.</p>
       <ul>
         <li data-i="li_dl"><b>Scarica solo da questa pagina.</b> Se lo trovi altrove, non fidarti.</li>
-        <li><span data-i="li_hash"><b>Controlla il file</b> (facoltativo): apri PowerShell nella cartella del download e scrivi <code>Get-FileHash .\SocialHubApp-win-Setup.exe</code>. Il risultato deve essere uguale a questo codice SHA-256 (senza «sha256:» davanti, e maiuscole o minuscole pari sono):</span><br><code id="hash">sha256:3FFC8A0DBC90522EBA2396ED3C90BA6FA0CB78CE818CF6EA230BC8C15EA61965</code></li>
+        <li><span data-i="li_hash"><b>Controlla il file</b> (facoltativo): apri PowerShell nella cartella del download e scrivi <code>Get-FileHash .\SocialHubApp-win-Setup.exe</code>. Il risultato deve essere uguale a questo codice SHA-256 (senza «sha256:» davanti, e maiuscole o minuscole pari sono):</span><br><code id="hash">sha256:39ADDCD348C22C06BFA4FABBB155A6731F999E3029529023F39F46C2AC2D613D</code></li>
         <li data-i="li_av"><b>Antivirus.</b> Alcuni antivirus possono segnalare per errore (falso positivo) i programmi non firmati. Se hai dubbi, non installarlo: nessuna offesa! 😄</li>
       </ul>
     </div>
@@ -712,7 +728,7 @@ html[data-theme="gameboy"] .mock-side .m2.sel{background:rgba(155,188,15,.3);bor
     <div class="reveal">
       <details><summary data-i="q1">È davvero gratis?</summary><p data-i="a1">Sì. Il programma è gratuito e senza pubblicità. È un progetto personale, condiviso per passione.</p></details>
       <details><summary data-i="q2">Perché i post non partono da soli?</summary><ul data-i="a2"><li>La pubblicazione automatica per gli sviluppatori è un servizio che molti social vendono a pagamento, e questo è un progetto gratuito.</li><li>Il calendario ti avvisa all'ora giusta, apre il social e copia il testo: l'ultimo clic su «Pubblica» lo fai tu.</li><li>Molti social hanno già la programmazione nel loro sito (per esempio su X, vicino al pulsante per pubblicare): usandola dentro SOCIAL-HUB il post parte da solo, anche a computer spento. Dipende dal tipo di account.</li></ul></details>
-      <details><summary data-i="q3">Dove finiscono le mie password e i miei dati?</summary><p data-i="a3">Restano solo sul tuo computer. SOCIAL-HUB non ha un server e non invia nulla a nessuno (tranne il controllo degli aggiornamenti: vedi la privacy). Leggi i dettagli nell'<a href="#privacy">informativa sulla privacy</a>.</p></details>
+      <details><summary data-i="q3">Dove finiscono le mie password e i miei dati?</summary><p data-i="a3">Le sessioni e le impostazioni sono salvate sul computer. SOCIAL-HUB non ha un server proprio per raccogliere i dati degli account; i siti integrati e gli aggiornamenti comunicano però con i rispettivi fornitori. Leggi l’<a href="#privacy">informativa sulla privacy</a>.</p></details>
       <details><summary data-i="q4">Il PIN protegge davvero?</summary><p data-i="a4">È un blocco «anti-curiosi»: tiene lontano chi sbircia il tuo schermo. Non è una cassaforte: chi ha accesso al tuo account Windows può comunque aprire i file del programma. Per una protezione vera usa anche il blocco di Windows.</p></details>
       <details><summary data-i="q5">Ho dimenticato il PIN!</summary><p data-i="a5">Chiudi SOCIAL-HUB e cancella il file <code>%LocalAppData%\SocialHub\settings.json</code> (incollalo nella barra di Esplora file). Il PIN sparisce, i tuoi accessi restano salvati.</p></details>
       <details><summary data-i="q6">Su un computer vecchio è lento. Che faccio?</summary><p data-i="a6">Dal pulsante ⚖️ in basso a sinistra scegli il profilo «PC decrepiti»: meno schede aperte insieme, standby più rapido e grafica più leggera.</p></details>
@@ -751,37 +767,41 @@ html[data-theme="gameboy"] .mock-side .m2.sel{background:rgba(155,188,15,.3);bor
 
     <div class="card reveal" style="margin-top:22px">
       <h2 style="font-size:1.4rem" data-i="pv_h">Informativa sulla privacy</h2>
-      <p class="small"><span data-i="lastupd">Ultimo aggiornamento:</span> <b>02/12/2026</b></p>
+      <p class="small"><span data-i="lastupd">Ultimo aggiornamento:</span> <b>19/12/2026</b></p>
 
       <h3 data-i="pv1_h">Chi sono</h3>
       <p data-i="pv1_p">Il progetto è curato da <b>Carmniell L'animalist</b>. Per qualsiasi domanda sulla privacy puoi scrivere a: <a href="mailto:social-hub_project@proton.me"><b>SCRIVIMI</b></a>.</p>
 
-      <h3 data-i="pv2_h">Cosa raccoglie il programma</h3>
-      <p data-i="pv2_p"><b>Niente.</b> SOCIAL-HUB non ha registrazione, non ha un server, non fa statistiche né telemetria e non invia dati personali all'autore o a terzi. L'unico contatto con l'esterno è il controllo degli aggiornamenti, spiegato qui sotto.</p>
+      <h3 data-i="pv2_h">Dati raccolti dal progetto</h3>
+      <p data-i="pv2_p">SOCIAL-HUB non richiede una registrazione al progetto, non dispone di un server proprio per raccogliere dati degli utenti e non integra statistiche o telemetria del progetto. Le impostazioni e le sessioni sono gestite localmente. I servizi web integrati e gli aggiornamenti richiedono collegamenti ai rispettivi fornitori esterni, descritti di seguito.</p>
 
       <h3 data-i="pv3_h">Aggiornamenti automatici</h3>
-      <p data-i="pv3_p">Qualche secondo dopo l'avvio il programma contatta <b>GitHub</b> (la pagina delle versioni del progetto) per sapere se ne esiste una nuova e, se accetti, scarica l'aggiornamento da lì. Il programma non invia dati personali, ma GitHub, come ogni sito, può registrare dati tecnici di accesso come l'indirizzo IP, secondo la sua informativa.</p>
+      <p data-i="pv3_p">Il sistema di aggiornamento <b>Velopack</b> verifica su GitHub la disponibilità di nuove versioni, anche su richiesta dal menu dell’app, e scarica l’aggiornamento se autorizzato. Non è necessario inviare le credenziali dei social al progetto. Il fornitore può ricevere dati tecnici di connessione, come l’indirizzo IP, secondo la propria informativa.</p>
 
       <h3 data-i="pv4_h">Cosa resta sul tuo computer</h3>
       <ul>
-        <li data-i="pv4_1"><b>Impostazioni</b> (tema, profilo di prestazioni, scelta sulla chiusura, avvio con Windows, account in più) e <b>calendario dei post</b> (testi e orari che scrivi tu) nel file <code>%LocalAppData%\SocialHub\settings.json</code>.</li>
-        <li data-i="pv4_2"><b>PIN</b>: salvato solo in forma cifrata (hash), mai in chiaro.</li>
-        <li data-i="pv4_3"><b>Accessi ai social</b> (cookie e dati di navigazione) nelle cartelle del browser integrato di Microsoft (WebView2), sempre in <code>%LocalAppData%\SocialHub</code>, una cartella separata per ogni account.</li>
+        <li data-i="pv4_1"><b>Impostazioni e calendario:</b> temi, profili prestazionali, lingua, avvio automatico, account configurati, preferenze di notifica, Christmas Special, testi e orari del calendario sono gestiti localmente nella cartella <code>%LocalAppData%\SocialHub</code>.</li>
+        <li data-i="pv4_2"><b>PIN:</b> conservato come hash, non in chiaro; il blocco dell’app non equivale alla cifratura di tutti i dati locali.</li>
+        <li data-i="pv4_3"><b>Sessioni dei servizi:</b> cookie e dati di navigazione sono conservati nei profili locali di Microsoft WebView2, con profili separati per gli account configurati.</li>
+        <li data-i="pv4_4"><b>Backup:</b> l’archivio esportato contiene impostazioni e dati configurati (non cookie o sessioni di login); conservalo in un luogo sicuro. Gli aggiornamenti mantengono la cartella dati esistente.</li>
       </ul>
 
-      <h3 data-i="pv5_h">I social e i loro siti</h3>
-      <p data-i="pv5_p">Quando apri un social dentro il programma, stai usando il suo sito ufficiale come in un normale browser: i dati che scambi con lui (login, messaggi, attività) sono trattati dal social secondo la sua informativa, non da me.</p>
+      <h3 data-i="pv5_h">Servizi integrati, notifiche e WebView2</h3>
+      <p data-i="pv5_p">I siti ufficiali si aprono tramite Microsoft WebView2. I dati scambiati con ciascun sito (accessi, messaggi, attività, cookie e dati tecnici) sono gestiti secondo le relative informative. Per i servizi supportati il motore locale delle notifiche rileva gli avvisi e può controllare le pagine in background secondo le impostazioni. Dalla 0.9.7, <b>Twitch, YouTube e Steam</b> sono aperti esclusivamente come siti nativi, senza sonde, precaricamento o notifiche generate da SOCIAL-HUB. Il Christmas Special è un effetto grafico dell’app, indipendente dalle pagine dei servizi.</p>
 
       <h3 data-i="pv6_h">Questo sito</h3>
       <ul>
         <li data-i="pv6_1">Non uso cookie di tracciamento né strumenti di analisi e non mostro pubblicità. La lingua scelta resta solo nell'indirizzo della pagina (<code>?lang=</code>), non in un cookie. Se apri Carmniell Blaster, il gioco conserva record e stile grafico nella memoria locale del tuo browser (localStorage); non li invia a me.</li>
-        <li data-i="pv6_2">La pagina è ospitata su <b>GitHub Pages</b> (GitHub): come ogni sito, può registrare dati tecnici di accesso (come l'indirizzo IP) secondo la sua informativa. Io non li vedo e non ho controllo su di essi.</li>
-        <li data-i="pv6_3">Il file di installazione è ospitato su GitHub (e su SourceForge come link alternativo), mentre gli sfondi sono ospitati su SourceForge: questi servizi possono registrare i download secondo le proprie regole.</li>
+        <li data-i="pv6_2">La pagina è ospitata su <b>GitHub Pages</b> e l’hosting può trattare dati tecnici di accesso, come l’indirizzo IP, secondo la propria informativa.</li>
+        <li data-i="pv6_3">Installer, sfondi e video dimostrativi sono ospitati da servizi esterni (GitHub e SourceForge). Anche il caricamento o la riproduzione dei video e i download possono comportare richieste a questi fornitori, che trattano i dati di connessione secondo le proprie informative.</li>
         <li data-i="pv6_4">Se arrivi dal vecchio indirizzo su Altervista, quel servizio ti rimanda qui: per un istante passi dal loro server, che può registrare l'accesso secondo la sua informativa.</li>
+        <li data-i="pv6_5">Gli effetti natalizi del sito sono eseguiti nel browser. Il pulsante di condivisione usa la funzione di condivisione del dispositivo o copia il collegamento: sei tu a scegliere dove inviarlo.</li>
       </ul>
 
       <h3 data-i="pv7_h">Come cancellare tutto</h3>
-      <p data-i="pv7_p">Disinstalla il programma e cancella la cartella <code>%LocalAppData%\SocialHub</code>: ogni dato salvato dal programma sparisce dal tuo computer.</p>
+      <p data-i="pv7_p">Disinstalla l’app e cancella <code>%LocalAppData%\SocialHub</code> se vuoi rimuovere i dati locali (incluse le sessioni). Elimina separatamente eventuali backup e cancella i dati del sito dal browser per rimuovere i record locali del gioco. Questo non cancella i tuoi account o i dati conservati dai fornitori dei servizi.</p>
+      <h3 data-i="pv_contact_h">Contatti e richieste sulla privacy</h3>
+      <p data-i="pv_contact_p">Se scrivi al progetto, l’indirizzo email e il contenuto del messaggio vengono utilizzati per rispondere alla richiesta. Per domande sui dati del progetto o per esercitare i diritti applicabili puoi contattare <a href="mailto:social-hub_project@proton.me">social-hub_project@proton.me</a>. Per i dati gestiti dai singoli servizi, consulta le rispettive informative.</p>
 
       <h3 data-i="pv8_h">Modifiche</h3>
       <p data-i="pv8_p">Se il programma o questo sito cambieranno il modo di trattare i dati, aggiornerò questa pagina e la data qui sopra.</p>
@@ -800,8 +820,10 @@ html[data-theme="gameboy"] .mock-side .m2.sel{background:rgba(155,188,15,.3);bor
 /* =====================================================================
    IMPOSTAZIONI DA MODIFICARE
    ===================================================================== */
-/* 0.9.4: finalizzazione con file reali verificati; non modificare separatamente link e SHA-256. */
-var DOWNLOAD_URL = "https://github.com/CarmniellLanimalist/social-hub/releases/download/0.9.4/SocialHubApp-win-Setup.exe"; // Compilato dallo script di finalizzazione dopo il collaudo
+/* 0.9.7 BOZZA: compilare dopo conferma dell’autore. SHA-256 già inserito. */
+var DOWNLOAD_URL = "https://github.com/CarmniellLanimalist/social-hub/releases/download/0.9.7/SocialHubApp-win-Setup.exe";
+var MIRROR_URL = "https://sourceforge.net/projects/social-hub/files/0.9.7/SocialHubApp-win-Setup.exe/download";
+
 
 (function(){
 'use strict';
@@ -813,199 +835,204 @@ var LABEL = {facebook:"Facebook",messenger:"Messenger",instagram:"Instagram",thr
 /* A OGNI NUOVA VERSIONE aggiorna ANCHE qui, oltre al testo italiano nell'HTML: dl_small, badge, news_tag (e le novita' n1..n4, news_h, news_p) */
 var EN = {
   "hash_pending": "SHA-256 pending final installer",
-  "next_chrome": "<b>From 0.9.3:</b> custom window frames and dialogs matching the themes, improved readability and standard Windows window behavior.",
-  "next_motto": "<b>Official motto:</b> introduced in the app and on the website.",
-  "next_tw": "<b>Twitch:</b> the icon remains visible but the service is temporarily unavailable, with no preloading or notifications managed by the app.",
-  "release_status": "Version 0.9.4: installer download and SHA-256 checksum for integrity verification.",
-  "tw_archive": "Read the previous announcement about the suspension of downloads",
-  "tw_future": "Any reactivation will be considered after technical verification and testing; no date has been set. To use Twitch, access its official website or client directly.",
-  "tw_body": "Twitch integration remains visible but is temporarily disabled. No connection between SOCIAL-HUB and user account issues has been established. This is a precautionary decision pending a review of video and streaming integrations planned for SOCIAL-HUB 1.0.0. In this version the app does not open Twitch or manage its notifications.",
-  "tw_title": "Official announcement: Twitch",
+  "next_chrome": "<b>Windows interface:</b> improved scaling and compact title bars inspired by Chrome web apps. Successfully tested at 175% scaling on a 27″ Full HD 144 Hz monitor, both windowed and maximized.",
+  "next_motto": "<b>18 services, new categories:</b> Social, Messaging, Community, Streaming, Gaming and the All view.",
+  "next_tw": "<b>Twitch restored.</b> Twitch, YouTube and Steam open as native websites, with no polling, preloading or notifications generated by SOCIAL-HUB.",
+  "release_status": "Version 0.9.7: download from GitHub or SourceForge. SHA-256 to verify installer integrity.",
   "project_motto": "SOCIAL-HUB adapts to people; it doesn't ask people to adapt to SOCIAL-HUB.",
-  "next_tag": "NEW IN 0.9.4 AND FEATURES OF THE 0.9 SERIES",
-  "next_h": "Service restoration",
-  "next_game": "<b>Carmniell Blaster – Metal Edition:</b> Added a new feature allowing users to take out their frustration on the developer through Carmniell Blaster.",
-  "next_1": "<b>Backup and restore</b> of settings, themes, configured accounts, calendar and icon order. Social network login sessions are not exported.",
-  "next_2": "<b>Improved notifications</b> with Windows alerts, counters and per-service muting; background behavior is still being tested.",
-  "next_3": "<b>App management</b> with a system tray icon, a What’s New window and a choice of installation folder.",
-  "next_4": "<b>10 revised themes</b> to improve contrast, readability and icon recognition while preserving each theme’s identity.",
-  "next_p": "See the notification notes below. Downloads are available only after the verified installers have been published.",
-  "nt_h": "🔔 Notifications: what to expect in 0.9.4",
-  "nt_intro": "Notifications also depend on how the embedded websites behave. Development testing showed the following results. Support can vary depending on the website, settings and app state.",
+  "next_tag": "WHAT’S NEW IN 0.9.7 · 19 DEC 2026",
+  "next_h": "From social media aggregator to communication and entertainment hub",
+  "next_game": "<b>Mini-menus and system tray:</b> coordinated across all ten themes, with better readability and contrast.",
+  "next_1": "<b>Continuity:</b> settings, configured accounts and the SocialHub AppData folder preserved; automatic startup verified and the Velopack update system retained.",
+  "next_2": "<b>Notifications:</b> the engine for other social platforms is unchanged, with Windows alerts, counters and Do Not Disturb for supported services.",
+  "next_3": "<b>🎄 Christmas Special in the app:</b> Santa with his sleigh and reindeer, an animated tree, interactive gifts and particles, with “Season’s greetings by Carmniell”. Active December 19 to January 6, can be disabled, respects performance profiles, works independently of the theme and does not interfere with open websites.",
+  "next_4": "<b>0.9 series features retained:</b> settings backup and restore (without login sessions), multiple accounts, PIN, calendar, ten themes and Carmniell Blaster – Metal Edition.",
+  "next_p": "For notification details by service, see the notes below.",
+  "nt_h": "🔔 Notifications: what to expect in 0.9.7",
+  "nt_intro": "The notification engine for other social platforms is unchanged. Test results may vary by service, settings, performance profile and app state.",
   "nt_ok": "<b>WhatsApp, X and Discord:</b> detection and banners observed in testing; not all Discord message types have been verified.",
   "nt_ig": "<b>Instagram:</b> direct messages detected; likes, comments and other interactions are not yet reliable or fully verified.",
-  "nt_yt": "<b>YouTube:</b> alerts for new videos from followed channels were detected after opening the window. Detection while minimized to the tray, likes and comments require further testing.",
-  "nt_tw": "<b>Twitch:</b> notifications disabled; integration temporarily unavailable.",
+  "nt_yt": "<b>YouTube:</b> native website, without polling, preloading or app-generated notifications. Any alerts are displayed by the website itself.",
+  "nt_tw": "<b>Twitch:</b> available again as a native website, without polling, preloading or app-generated notifications.",
   "nt_end": "For important communications, check notifications directly on the social network as well. Support is not identical across all services.",
-
- "dl_main": "DOWNLOAD SOCIAL-HUB",
- "dl_small": "FREE · WINDOWS 10/11 · V0.9.4",
- "share_btn": "Send the link",
- "share_hint": "📱 On your phone? SOCIAL-HUB is for Windows: send yourself the link (or pass it to a friend) and download it from your PC.",
- "meta_dl": "Trouble with the download?",
- "meta_alt": "Alternative link (SourceForge)",
- "li_hash": "<b>Check the file</b> (optional): open PowerShell in the download folder and type <code>Get-FileHash .\\SocialHubApp-win-Setup.exe</code>. The result must match this SHA-256 code (without «sha256:» in front; upper or lower case doesn't matter):",
- "lastupd": "Last updated:",
- "f9_p": "The program and this page speak Italian and English: choose with the 🌐 button, or let it do it by itself, using your Windows language.",
- "boot_hint": "click to skip",
- "nav_f": "Features",
+  "dl_main": "DOWNLOAD SOCIAL-HUB",
+  "dl_small": "FREE · WINDOWS 10/11 · V0.9.7",
+  "share_btn": "Send the link",
+  "share_hint": "📱 On your phone? SOCIAL-HUB is for Windows: send yourself the link (or pass it to a friend) and download it from your PC.",
+  "meta_dl": "Trouble with the download?",
+  "meta_alt": "Alternative link (SourceForge)",
+  "li_hash": "<b>Check the file</b> (optional): open PowerShell in the download folder and type <code>Get-FileHash .\\SocialHubApp-win-Setup.exe</code>. The result must match this SHA-256 code (without «sha256:» in front; upper or lower case doesn't matter):",
+  "lastupd": "Last updated:",
+  "f9_p": "The program and this page speak Italian and English: choose with the 🌐 button, or let it do it by itself, using your Windows language.",
+  "boot_hint": "click to skip",
+  "nav_f": "Features",
   "nav_game": "Arcade",
   "arcade_h": "Take a break from social media",
   "arcade_p": "A small arcade shooter inspired by the spirit of the Amiga and the demoscene. Four bosses, metallic graphics, parallax scrolling and synthesized music, all in under 64 KiB.",
   "arcade_joke": "Can you defeat the developer of SOCIAL-HUB? Customer Rage Management System included!",
   "arcade_play": "▶ Play for free (new tab)",
   "arcade_note": "Game in Italian, with keyboard, touchscreen or gamepad controls. No installation; high scores and graphic style are stored locally in your browser.",
- "nav_a": "Preview",
- "nav_w": "Wallpapers",
- "wp_h": "Wallpapers",
- "wp_lead": "The app's wallpapers, to use on your desktop too. Pick the resolution that fits your screen.",
- "wp0_h": "Originals",
- "wp0_p": "The ones used inside the app, in the original format.",
- "wp1_p": "Full HD: for most screens.",
- "wp2_p": "For mid-resolution screens.",
- "wp3_p": "For Ultra HD monitors and TVs.",
- "wp4_p": "Maximum resolution: heavy archive, be a little patient.",
- "wp_dl": "⬇ Download (ZIP)",
- "wp_note": "These are ZIP archives hosted on SourceForge: unzip them after downloading.",
- "nav_i": "How to install",
- "nav_q": "FAQ",
- "intro": "The free Windows app that brings <b>Facebook, Instagram, WhatsApp, Telegram, TikTok</b> and 13 more social networks into a single window. With multiple accounts, 10 themes, PIN lock and a post calendar. Twitch is temporarily unavailable.",
- "badge": "0.9.4 · SERVICE RESTORATION — TWITCH TEMPORARILY DISABLED",
- "meta_install": "Before installing, have a look at <a href=\"#installa\">How to install</a>: Windows might show you a blue screen. Don't worry, I'll explain everything!",
- "touch": "👆 On your phone? Tap the screen to launch the sparks! If nothing moves, try the «Animations» button at the top.",
- "h_all": "Everything in one place",
- "lead_all": "No more browser tabs scattered everywhere: one icon per service, with access to the integrated websites. Twitch remains visible but is temporarily unavailable.",
- "news_tag": "PREVIOUS RELEASE · 0.8.5 · 28/11/2026",
- "news_h": "Start with Windows, now bulletproof",
- "n1": "<b>🚀 «Start with Windows» fixed</b> it could stay pointed at an old folder: now it repairs itself at every launch (and keeps a small log in <code>%LocalAppData%\\SocialHub\\avvio.log</code>)",
- "n2": "<b>🧙 Installer with the right checkbox</b> «Start SOCIAL-HUB with Windows» is on by default; if Windows had turned it off, only you can turn it back on",
- "n3": "<b>📁 New default folder</b> the automatic install goes to <code>%LocalAppData%\\Programs\\SOCIAL-HUB</code>; uninstalling also removes the startup entry",
- "n4": "<b>🖼️ Downloadable wallpapers</b> the app's wallpapers in 5 versions: Originals, 1080p, 2K, 4K and 8K («Wallpapers» section below)",
- "n5": "<b>🎮 New social network: Steam</b> the Steam community joins the app: there are now 18 social networks, with the Steam icon in all 10 themes",
- "news_p": "If you already had «Start with Windows» on and it wasn't starting, just update: it puts everything back in order by itself.",
- "f1_h": "17 accessible services, one window",
- "f1_p": "Choose an active service’s icon to open it. Your logins stay saved on your computer. Twitch is visible but disabled.",
- "f2_h": "Multiple accounts",
- "f2_p": "Two Instagrams? A personal WhatsApp and a work one? Each account has its own separate logins.",
- "f3_h": "10 graphic themes",
- "f3_p": "Neon, Heavy Metal, Dark, Video Game, Sweety, Retro CRT, Synthwave, Game Boy, Horror and Christmas 🎄: they change colors, icons and even the scrollbars. Try the buttons at the top!",
- "f4_h": "PIN lock",
- "f4_p": "A 4 to 8 digit code at startup, to keep the curious away. You can also lock the program on the fly.",
- "f5_h": "Post calendar",
- "f5_p": "At the chosen time it alerts you, opens the right social network and copies the text, ready to paste.",
- "f6_h": "For every computer",
- "f6_p": "«Old PCs», «Normal» and «Powerful PCs» profiles: it works on older computers too, with tabs going to standby.",
- "f7_h": "Icon notifications",
- "f7_p": "Counters and Windows alerts for supported services. See the notification notes: not all event types are detected.",
- "f8_h": "Starts and updates by itself",
- "f8_p": "If you want, it starts with Windows and stays next to the clock, to keep the app within easy reach. When a new version comes out, it asks you and does everything itself.",
- "h_incl": "Included social networks",
- "h_prev": "A look inside",
- "lead_prev": "A taste of the program. Change theme with the buttons at the top and watch it transform, icons included.",
- "mock_sub": "Pick a social network from the bar on the left 👈",
- "mock_note": "Sample illustration: in the real program, the website of the social network you pick appears here.",
- "video_h": "Take a Look Inside SOCIAL-HUB",
- "video_p": "See SOCIAL-HUB in action and compare its evolution from 0.8.5 to 0.9.1.",
- "video_old": "SOCIAL-HUB 0.8.5 – Previous version",
- "video_new": "SOCIAL-HUB 0.9.1 – Previous version",
- "video_old_link": "Open video (GitHub)",
- "video_new_link": "If the video does not play, download it from SourceForge",
- "splash_h": "A splash screen for every theme",
- "splash_p": "Before opening a social network, the program shows a background made for the chosen theme. Here are all 10: tap a thumbnail and the page switches theme.",
- "h_inst": "How to install",
- "lead_inst": "Four steps and you're in. The second one has a blue surprise: don't panic.",
- "s1_h": "Download",
- "s1_p": "Press the «Download» button and save the file <code>SocialHubApp-win-Setup.exe</code>.",
- "s2_h": "Open the file",
- "s2_p": "Double-click <code>SocialHubApp-win-Setup.exe</code>. You don't need to be an administrator.",
- "s3_h": "The blue screen",
- "s3_p": "If «Windows protected your PC» appears, click <b>More info</b>, then <b>Run anyway</b>.",
- "win_bar": "Windows protected your PC",
- "win_body": "<b>Windows protected your PC</b>Microsoft Defender SmartScreen prevented an unrecognized app from starting. <span class=\"lnk\">More info</span>",
- "win_run": "Run anyway",
- "win_no": "Don't run",
- "s4_h": "Pick and wait",
- "s4_p": "A guided setup opens: pick the automatic option (recommended, it does everything by itself) or the custom one to choose the folder yourself. You'll also see the «Start SOCIAL-HUB with Windows» checkbox (already ticked: untick it if you don't need it). Then Social Hub starts right away. You'll find the icon on your desktop and in the Start menu.",
- "note_h": "🛡️ Why does that warning appear?",
- "note_p": "Windows shows it for little-known programs without a <b>digital signature</b>, a certificate that costs a few hundred euros a year. SOCIAL-HUB is a free personal project, so it isn't signed. The warning does <b>not mean</b> the program is dangerous, but it's only right that you can check for yourself.",
- "li_dl": "<b>Download only from this page.</b> If you find it anywhere else, don't trust it.",
- "li_av": "<b>Antivirus.</b> Some antivirus programs may wrongly flag (false positive) unsigned programs. If you have doubts, don't install it: no offense taken! 😄",
- "req_h": "Requirements",
- "r1a": "System",
- "r1b": "64-bit Windows 10 or Windows 11 (Windows 7 and 8 are not supported)",
- "r2a": "Memory (RAM)",
- "r2b": "4 GB minimum, 8 GB better",
- "r3a": "Processor",
- "r3b": "Intel Core 2nd generation (or AMD equivalent) or newer",
- "r4a": "Other",
- "r4b": "Internet connection. The Microsoft WebView2 component is already on Windows 11 and on most up-to-date Windows 10 systems.",
- "h_faq": "Frequently asked questions",
- "q1": "Is it really free?",
- "a1": "Yes. The program is free and ad-free. It's a personal project, shared out of passion.",
- "q2": "Why don't posts go out by themselves?",
- "a2": "<li>Automatic publishing for developers is a service that many social networks sell for money, and this is a free project.</li><li>The calendar alerts you at the right time, opens the social network and copies the text: the last click on «Post» is up to you.</li><li>Many social networks already have scheduling in their own site (for example on X, next to the post button): using it inside SOCIAL-HUB the post goes out by itself, even with your computer turned off. It depends on the type of account.</li>",
- "q3": "Where do my passwords and data end up?",
- "a3": "They stay only on your computer. SOCIAL-HUB has no server and sends nothing to anyone (except the update check: see the privacy section). Read the details in the <a href=\"#privacy\">privacy policy</a>.",
- "q4": "Does the PIN really protect me?",
- "a4": "It's an «anti-snoop» lock: it keeps away whoever peeks at your screen. It's not a safe: anyone with access to your Windows account can still open the program's files. For real protection, also use the Windows lock.",
- "q5": "I forgot my PIN!",
- "a5": "Close SOCIAL-HUB and delete the file <code>%LocalAppData%\\SocialHub\\settings.json</code> (paste it into the File Explorer address bar). The PIN disappears, your logins stay saved.",
- "q6": "It's slow on an old computer. What do I do?",
- "a6": "From the ⚖️ button at the bottom left choose the «Old PCs» profile: fewer tabs open at once, faster standby and lighter graphics.",
- "q7": "How do I uninstall it?",
- "a7": "Settings, Apps, Social Hub, Uninstall. To delete the data too, remove the folder <code>%LocalAppData%\\SocialHub</code> (the real program lives in another folder and disappears by itself with the uninstall).",
- "q8": "How does it update?",
- "a8": "By itself: a few seconds after startup it checks whether there's a new version, asks if you want to install it and then restarts. You can also do it by hand from the menu of the icon next to the clock, «Check for updates» entry. Logins, PIN and settings are not touched.",
- "q9": "I have version 0.7.0 (or older): what do I do?",
- "a9": "That one can't update itself. Uninstall it from Settings, Apps, then install the new one from this page: just once, then that's it. Your data and logins stay where they are.",
- "q10": "Does it work on Mac, Linux or phone?",
- "a10": "No, for now only Windows 10 and 11.",
- "h_legal": "Legal notes and privacy",
- "l1_h": "No affiliation",
- "l1_p": "SOCIAL-HUB is an <b>independent</b> project and is <b>not affiliated with, sponsored by or endorsed by</b> Meta Platforms, Facebook, Messenger, Instagram, Threads, X Corp., Bluesky, Mastodon, TikTok/ByteDance, Google/YouTube, Twitch, WhatsApp, Telegram, Discord, LinkedIn, Pinterest, Reddit, Snap/Snapchat, Valve/Steam or any other of the services mentioned.",
- "l2_p": "All names and trademarks belong to their respective owners and are mentioned only to indicate the services reachable from the program. SOCIAL-HUB's icons are original illustrations, inspired by the services but they are not their official logos. Inside the program you see the social networks' <b>official websites</b>: their use remains subject to each service's terms and rules.",
- "l3_h": "No warranty",
- "l3_p": "The program is provided «as is», without warranties of any kind. You use it at your own risk. The author is not liable for any damage or data loss resulting from its use, nor for blocks or limitations imposed by social networks on your accounts.",
- "pv_h": "Privacy policy",
- "pv1_h": "Who I am",
- "pv1_p": "The project is run by <b>Carmniell L'animalist</b>. For any privacy question you can write to: <a href=\"mailto:social-hub_project@proton.me\"><b>WRITE TO ME</b></a>.",
- "pv2_h": "What the program collects",
- "pv2_p": "<b>Nothing.</b> SOCIAL-HUB has no registration, no server, no statistics or telemetry, and sends no personal data to the author or to third parties. The only contact with the outside is the update check, explained below.",
- "pv3_h": "Automatic updates",
- "pv3_p": "A few seconds after startup the program contacts <b>GitHub</b> (the project's releases page) to find out whether a new version exists and, if you accept, downloads the update from there. The program sends no personal data, but GitHub, like any website, may record technical access data such as the IP address, according to its policy.",
- "pv4_h": "What stays on your computer",
- "pv4_1": "<b>Settings</b> (theme, performance profile, closing choice, start with Windows, extra accounts, language) and <b>post calendar</b> (texts and times you write) in the file <code>%LocalAppData%\\SocialHub\\settings.json</code>.",
- "pv4_2": "<b>PIN</b>: saved only in encrypted form (hash), never in plain text.",
- "pv4_3": "<b>Social network logins</b> (cookies and browsing data) in the folders of Microsoft's built-in browser (WebView2), always in <code>%LocalAppData%\\SocialHub</code>, a separate folder for each account.",
- "pv5_h": "Social networks and their websites",
- "pv5_p": "When you open a social network inside the program, you're using its official website just like in a normal browser: the data you exchange with it (login, messages, activity) is handled by the social network according to its policy, not by me.",
- "pv6_h": "This website",
- "pv6_1": "I don't use tracking cookies or analytics tools, and I don't show ads. The language you pick only stays in the page address (<code>?lang=</code>), not in a cookie. If you open Carmniell Blaster, the game stores high scores and graphic style in your browser's local storage; it does not send them to me.",
- "pv6_2": "The page is hosted on <b>GitHub Pages</b> (GitHub): like any website, it may record technical access data (such as the IP address) according to its own policy. I can't see it and have no control over it.",
- "pv6_3": "The installer file is hosted on GitHub (and on SourceForge as an alternative link), while the wallpapers are hosted on SourceForge: these services may record downloads according to their own rules.",
- "pv6_4": "If you come from the old address on Altervista, that service redirects you here: for a moment you pass through their server, which may record the visit according to its own policy.",
- "pv7_h": "How to delete everything",
- "pv7_p": "Uninstall the program and delete the folder <code>%LocalAppData%\\SocialHub</code>: every piece of data saved by the program disappears from your computer.",
- "pv8_h": "Changes",
- "pv8_p": "If the program or this site changes how it handles data, I'll update this page and the date above.",
- "foot1": "Made with ❤ and pixels by Carmniell L'animalist",
- "foot2": "SOCIAL-HUB · 2026 · Independent project, not affiliated with the social networks mentioned"
+  "nav_a": "Preview",
+  "nav_w": "Wallpapers",
+  "wp_h": "Wallpapers",
+  "wp_lead": "The app's wallpapers, to use on your desktop too. Pick the resolution that fits your screen.",
+  "wp0_h": "Originals",
+  "wp0_p": "The ones used inside the app, in the original format.",
+  "wp1_p": "Full HD: for most screens.",
+  "wp2_p": "For mid-resolution screens.",
+  "wp3_p": "For Ultra HD monitors and TVs.",
+  "wp4_p": "Maximum resolution: heavy archive, be a little patient.",
+  "wp_dl": "⬇ Download (ZIP)",
+  "wp_note": "These are ZIP archives hosted on SourceForge: unzip them after downloading.",
+  "nav_i": "How to install",
+  "nav_q": "FAQ",
+  "intro": "The free Windows app bringing <b>18 services</b> for social media, messaging, communities, streaming and gaming into one window. With multiple accounts, 10 themes, PIN lock and a post calendar.",
+  "badge": "0.9.7 · 19 DECEMBER 2026",
+  "meta_install": "Before installing, have a look at <a href=\"#installa\">How to install</a>: Windows might show you a blue screen. Don't worry, I'll explain everything!",
+  "touch": "👆 On your phone? Tap the screen to launch the sparks! If nothing moves, try the «Animations» button at the top.",
+  "h_all": "Everything in one place",
+  "lead_all": "No more scattered tabs: 18 services organized into Social, Messaging, Community, Streaming and Gaming, with an All view. Twitch is available again.",
+  "news_tag": "PREVIOUS RELEASE · 0.8.5 · 28/11/2026",
+  "news_h": "Start with Windows, now bulletproof",
+  "n1": "<b>🚀 «Start with Windows» fixed</b> it could stay pointed at an old folder: now it repairs itself at every launch (and keeps a small log in <code>%LocalAppData%\\SocialHub\\avvio.log</code>)",
+  "n2": "<b>🧙 Installer with the right checkbox</b> «Start SOCIAL-HUB with Windows» is on by default; if Windows had turned it off, only you can turn it back on",
+  "n3": "<b>📁 New default folder</b> the automatic install goes to <code>%LocalAppData%\\Programs\\SOCIAL-HUB</code>; uninstalling also removes the startup entry",
+  "n4": "<b>🖼️ Downloadable wallpapers</b> the app's wallpapers in 5 versions: Originals, 1080p, 2K, 4K and 8K («Wallpapers» section below)",
+  "n5": "<b>🎮 New social network: Steam</b> the Steam community joins the app: there are now 18 social networks, with the Steam icon in all 10 themes",
+  "news_p": "If you already had «Start with Windows» on and it wasn't starting, just update: it puts everything back in order by itself.",
+  "f1_h": "18 services, one window",
+  "f1_p": "Choose a category or the All view, then a service icon. Login sessions remain saved on your computer.",
+  "f2_h": "Multiple accounts",
+  "f2_p": "Two Instagrams? A personal WhatsApp and a work one? Each account has its own separate logins.",
+  "f3_h": "10 graphic themes",
+  "f3_p": "Neon, Heavy Metal, Dark, Video Game, Sweety, Retro CRT, Synthwave, Game Boy, Horror and Christmas 🎄: they change colors, icons and even the scrollbars. Try the buttons at the top!",
+  "f4_h": "PIN lock",
+  "f4_p": "A 4 to 8 digit code at startup, to keep the curious away. You can also lock the program on the fly.",
+  "f5_h": "Post calendar",
+  "f5_p": "At the chosen time it alerts you, opens the right social network and copies the text, ready to paste.",
+  "f6_h": "For every computer",
+  "f6_p": "«Old PCs», «Normal» and «Powerful PCs» profiles: it works on older computers too, with tabs going to standby.",
+  "f7_h": "Icon notifications",
+  "f7_p": "Counters and Windows alerts for supported services; Twitch, YouTube and Steam use only the websites’ native features.",
+  "f8_h": "Starts and updates by itself",
+  "f8_p": "If you want, it starts with Windows and stays next to the clock, to keep the app within easy reach. When a new version comes out, it asks you and does everything itself.",
+  "h_incl": "Included services",
+  "h_prev": "A look inside",
+  "lead_prev": "Explore the new 0.9.7 layout: try the categories and switch themes using the buttons above; icons and colors adapt.",
+  "mock_sub": "All your social media and streaming/entertainment services in one place.",
+  "mock_note": "Illustrative preview of version 0.9.7, adapted to the selected theme. In the actual app, the central area displays the wallpaper or the selected service’s website.",
+  "video_h": "Take a Look Inside SOCIAL-HUB",
+  "video_p": "See SOCIAL-HUB in action: click the preview to play the latest demo video.",
+  "splash_h": "A splash screen for every theme",
+  "splash_p": "Before opening a social network, the program shows a background made for the chosen theme. Here are all 10: tap a thumbnail and the page switches theme.",
+  "h_inst": "How to install",
+  "lead_inst": "Four steps and you're in. The second one has a blue surprise: don't panic.",
+  "s1_h": "Download",
+  "s1_p": "Press the «Download» button and save the file <code>SocialHubApp-win-Setup.exe</code>.",
+  "s2_h": "Open the file",
+  "s2_p": "Double-click <code>SocialHubApp-win-Setup.exe</code>. You don't need to be an administrator.",
+  "s3_h": "The blue screen",
+  "s3_p": "If «Windows protected your PC» appears, click <b>More info</b>, then <b>Run anyway</b>.",
+  "win_bar": "Windows protected your PC",
+  "win_body": "<b>Windows protected your PC</b>Microsoft Defender SmartScreen prevented an unrecognized app from starting. <span class=\"lnk\">More info</span>",
+  "win_run": "Run anyway",
+  "win_no": "Don't run",
+  "s4_h": "Pick and wait",
+  "s4_p": "A guided setup opens: pick the automatic option (recommended, it does everything by itself) or the custom one to choose the folder yourself. You'll also see the «Start SOCIAL-HUB with Windows» checkbox (already ticked: untick it if you don't need it). Then Social Hub starts right away. You'll find the icon on your desktop and in the Start menu.",
+  "note_h": "🛡️ Why does that warning appear?",
+  "note_p": "Windows shows it for little-known programs without a <b>digital signature</b>, a certificate that costs a few hundred euros a year. SOCIAL-HUB is a free personal project, so it isn't signed. The warning does <b>not mean</b> the program is dangerous, but it's only right that you can check for yourself.",
+  "li_dl": "<b>Download only from this page.</b> If you find it anywhere else, don't trust it.",
+  "li_av": "<b>Antivirus.</b> Some antivirus programs may wrongly flag (false positive) unsigned programs. If you have doubts, don't install it: no offense taken! 😄",
+  "req_h": "Requirements",
+  "r1a": "System",
+  "r1b": "64-bit Windows 10 or Windows 11 (Windows 7 and 8 are not supported)",
+  "r2a": "Memory (RAM)",
+  "r2b": "4 GB minimum, 8 GB better",
+  "r3a": "Processor",
+  "r3b": "Intel Core 2nd generation (or AMD equivalent) or newer",
+  "r4a": "Other",
+  "r4b": "Internet connection. The Microsoft WebView2 component is already on Windows 11 and on most up-to-date Windows 10 systems.",
+  "h_faq": "Frequently asked questions",
+  "q1": "Is it really free?",
+  "a1": "Yes. The program is free and ad-free. It's a personal project, shared out of passion.",
+  "q2": "Why don't posts go out by themselves?",
+  "a2": "<li>Automatic publishing for developers is a service that many social networks sell for money, and this is a free project.</li><li>The calendar alerts you at the right time, opens the social network and copies the text: the last click on «Post» is up to you.</li><li>Many social networks already have scheduling in their own site (for example on X, next to the post button): using it inside SOCIAL-HUB the post goes out by itself, even with your computer turned off. It depends on the type of account.</li>",
+  "q3": "Where do my passwords and data end up?",
+  "a3": "Sessions and settings are stored on your computer. SOCIAL-HUB has no server of its own to collect account data, but embedded websites and updates communicate with their respective providers. Read the <a href=\"#privacy\">privacy policy</a>.",
+  "q4": "Does the PIN really protect me?",
+  "a4": "It's an «anti-snoop» lock: it keeps away whoever peeks at your screen. It's not a safe: anyone with access to your Windows account can still open the program's files. For real protection, also use the Windows lock.",
+  "q5": "I forgot my PIN!",
+  "a5": "Close SOCIAL-HUB and delete the file <code>%LocalAppData%\\SocialHub\\settings.json</code> (paste it into the File Explorer address bar). The PIN disappears, your logins stay saved.",
+  "q6": "It's slow on an old computer. What do I do?",
+  "a6": "From the ⚖️ button at the bottom left choose the «Old PCs» profile: fewer tabs open at once, faster standby and lighter graphics.",
+  "q7": "How do I uninstall it?",
+  "a7": "Settings, Apps, Social Hub, Uninstall. To delete the data too, remove the folder <code>%LocalAppData%\\SocialHub</code> (the real program lives in another folder and disappears by itself with the uninstall).",
+  "q8": "How does it update?",
+  "a8": "By itself: a few seconds after startup it checks whether there's a new version, asks if you want to install it and then restarts. You can also do it by hand from the menu of the icon next to the clock, «Check for updates» entry. Logins, PIN and settings are not touched.",
+  "q9": "I have version 0.7.0 (or older): what do I do?",
+  "a9": "That one can't update itself. Uninstall it from Settings, Apps, then install the new one from this page: just once, then that's it. Your data and logins stay where they are.",
+  "q10": "Does it work on Mac, Linux or phone?",
+  "a10": "No, for now only Windows 10 and 11.",
+  "h_legal": "Legal notes and privacy",
+  "l1_h": "No affiliation",
+  "l1_p": "SOCIAL-HUB is an <b>independent</b> project and is <b>not affiliated with, sponsored by or endorsed by</b> Meta Platforms, Facebook, Messenger, Instagram, Threads, X Corp., Bluesky, Mastodon, TikTok/ByteDance, Google/YouTube, Twitch, WhatsApp, Telegram, Discord, LinkedIn, Pinterest, Reddit, Snap/Snapchat, Valve/Steam or any other of the services mentioned.",
+  "l2_p": "All names and trademarks belong to their respective owners and are mentioned only to indicate the services reachable from the program. SOCIAL-HUB's icons are original illustrations, inspired by the services but they are not their official logos. Inside the program you see the social networks' <b>official websites</b>: their use remains subject to each service's terms and rules.",
+  "l3_h": "No warranty",
+  "l3_p": "The program is provided «as is», without warranties of any kind. You use it at your own risk. The author is not liable for any damage or data loss resulting from its use, nor for blocks or limitations imposed by social networks on your accounts.",
+  "pv_h": "Privacy policy",
+  "pv1_h": "Who I am",
+  "pv1_p": "The project is run by <b>Carmniell L'animalist</b>. For any privacy question you can write to: <a href=\"mailto:social-hub_project@proton.me\"><b>WRITE TO ME</b></a>.",
+  "pv2_h": "Data collected by the project",
+  "pv2_p": "SOCIAL-HUB does not require registration with the project, has no server of its own for collecting user data and includes no project analytics or telemetry. Settings and sessions are managed locally. Embedded web services and updates require connections to their external providers, as described below.",
+  "pv3_h": "Automatic updates",
+  "pv3_p": "The <b>Velopack</b> update system checks GitHub for new versions, including when requested from the app menu, and downloads the update when authorized. Social account credentials do not need to be sent to the project. The provider may receive technical connection data such as the IP address under its own privacy policy.",
+  "pv4_h": "What stays on your computer",
+  "pv4_1": "<b>Settings and calendar:</b> themes, performance profiles, language, automatic startup, configured accounts, notification preferences, Christmas Special, calendar texts and times are managed locally in <code>%LocalAppData%\\SocialHub</code>.",
+  "pv4_2": "<b>PIN:</b> stored as a hash, not in plain text; the app lock does not encrypt all local data.",
+  "pv4_3": "<b>Service sessions:</b> cookies and browsing data are stored in local Microsoft WebView2 profiles, with separate profiles for configured accounts.",
+  "pv5_h": "Embedded services, notifications and WebView2",
+  "pv5_p": "Official websites open through Microsoft WebView2. Data exchanged with each website (logins, messages, activity, cookies and technical data) is handled under its respective privacy policy. For supported services, the local notification engine detects alerts and may check pages in the background according to settings. Starting with 0.9.7, <b>Twitch, YouTube and Steam</b> open exclusively as native websites without polling, preloading or notifications generated by SOCIAL-HUB. Christmas Special is an app visual effect, independent of service pages.",
+  "pv6_h": "This website",
+  "pv6_1": "I don't use tracking cookies or analytics tools, and I don't show ads. The language you pick only stays in the page address (<code>?lang=</code>), not in a cookie. If you open Carmniell Blaster, the game stores high scores and graphic style in your browser's local storage; it does not send them to me.",
+  "pv6_2": "The page is hosted on <b>GitHub Pages</b>, which may process technical access data such as the IP address under its own privacy policy.",
+  "pv6_3": "Installers, wallpapers and demo videos are hosted by external services (GitHub and SourceForge). Loading or playing videos and downloading files may also send requests to these providers, which process connection data under their own privacy policies.",
+  "pv6_4": "If you come from the old address on Altervista, that service redirects you here: for a moment you pass through their server, which may record the visit according to its own policy.",
+  "pv7_h": "How to delete everything",
+  "pv7_p": "Uninstall the app and delete <code>%LocalAppData%\\SocialHub</code> to remove local data, including sessions. Delete any exported backups separately and clear the site’s browser data to remove locally stored game records. This does not delete your accounts or data held by service providers.",
+  "pv8_h": "Changes",
+  "pv8_p": "If the program or this site changes how it handles data, I'll update this page and the date above.",
+  "foot1": "Made with ❤ and pixels by Carmniell L'animalist",
+  "foot2": "SOCIAL-HUB · 2026 · Independent project, not affiliated with the social networks mentioned",
+  "thanks_h": "Special thanks to Teclazzo",
+  "thanks_p": "Special thanks to Teclazzo, a €93 laptop that helped bring SOCIAL-HUB back online and kept development going while the main workstation was out of service. Great projects don't necessarily require powerful machines. They require passion, determination, and a little stubbornness.",
+  "nt_steam": "<b>Steam:</b> same behavior as Twitch and YouTube; no polling, preloading or app-generated notifications.",
+  "pv4_4": "<b>Backup:</b> exported archives contain settings and configured data (not cookies or login sessions); store them securely. Updates preserve the existing data folder.",
+  "pv6_5": "The website’s Christmas effects run in the browser. The share button uses your device’s sharing feature or copies the link; you choose where to send it.",
+  "pv_contact_h": "Privacy contacts and requests",
+  "pv_contact_p": "If you email the project, your email address and message content are used to respond to your request. For questions about the project’s data or to exercise applicable rights, contact <a href=\"mailto:social-hub_project@proton.me\">social-hub_project@proton.me</a>. For data handled by individual services, refer to their respective privacy policies.",
+  "mc_all": "All",
+  "mc_social": "Social",
+  "mc_messages": "Messages",
+  "mc_community": "Community",
+  "mc_streaming": "Streaming",
+  "mc_gaming": "Gaming",
+  "video_link": "Open the video on GitHub"
 };
 var S = {
-  it:{ tagline:"Tutti i tuoi social, in un posto solo.", boot:['LOADING...','ACCENDO IL NEON...','CARICO 18 SOCIAL...','PRESS START'],
-       shTitle:'SOCIAL-HUB', shText:'SOCIAL-HUB: tutti i tuoi social in un posto solo (app gratuita per Windows)', shCopied:'Link copiato! Ora incollalo dove vuoi 📋', shManual:'Copia questo link:',
+  it:{ tagline:"Tutti i tuoi social e servizi di streaming/intrattenimento in un posto solo.", boot:['LOADING...','ACCENDO IL NEON...','CARICO 18 SERVIZI...','PRESS START'],
+       shTitle:'SOCIAL-HUB', shText:'SOCIAL-HUB: tutti i tuoi social e servizi di streaming/intrattenimento in un posto solo (app gratuita per Windows)', shCopied:'Link copiato! Ora incollalo dove vuoi 📋', shManual:'Copia questo link:',
        motYes:'✨ Animazioni: SÌ', motNo:'✨ Animazioni: NO', motOn:'Animazioni attivate ✨', motOff:'Animazioni spente',
        dl:'Download avviato! Se Windows mostra la schermata blu, vai a «Come si installa» 👇', game:'🕹️ Videogame', xmas:'🎄 Natale',
-       title:'SOCIAL-HUB – Tutti i tuoi social in un posto solo (app gratuita per Windows)',
-       desc:"SOCIAL-HUB è un'app gratuita per Windows che riunisce 18 social in una sola finestra: account multipli, temi grafici, PIN e calendario dei post.",
-       aNav:'Sezioni', aThemes:'Scegli il tema della pagina', aMock:'Anteprima illustrata di SOCIAL-HUB', aTag:'Tutti i tuoi social, in un posto solo.' },
-  en:{ tagline:"All your social networks, in one place.", boot:['LOADING...','LIGHTING UP THE NEON...','LOADING 18 SOCIAL NETWORKS...','PRESS START'],
-       shTitle:'SOCIAL-HUB', shText:'SOCIAL-HUB: all your social networks in one place (free app for Windows)', shCopied:'Link copied! Now paste it wherever you like 📋', shManual:'Copy this link:',
+       title:'SOCIAL-HUB – Tutti i tuoi social e servizi di streaming/intrattenimento in un posto solo (app gratuita per Windows)',
+       desc:"SOCIAL-HUB è un'app gratuita per Windows che riunisce 18 servizi di social, messaggi, community, streaming e gaming in una sola finestra.",
+       aNav:'Sezioni', aThemes:'Scegli il tema della pagina', aMock:'Anteprima illustrata di SOCIAL-HUB 0.9.7', aTag:'Tutti i tuoi social e servizi di streaming/intrattenimento in un posto solo.' },
+  en:{ tagline:"All your social media and streaming/entertainment services in one place.", boot:['LOADING...','LIGHTING UP THE NEON...','LOADING 18 SERVICES...','PRESS START'],
+       shTitle:'SOCIAL-HUB', shText:'SOCIAL-HUB: all your social media and streaming/entertainment services in one place (free app for Windows)', shCopied:'Link copied! Now paste it wherever you like 📋', shManual:'Copy this link:',
        motYes:'✨ Animations: ON', motNo:'✨ Animations: OFF', motOn:'Animations on ✨', motOff:'Animations off',
        dl:'Download started! If Windows shows the blue screen, go to «How to install» 👇', game:'🕹️ Video Game', xmas:'🎄 Christmas',
-       title:'SOCIAL-HUB – All your social networks in one place (free app for Windows)',
-       desc:'SOCIAL-HUB is a free Windows app that brings 18 social networks into a single window: multiple accounts, themes, PIN lock and a post calendar.',
-       aNav:'Sections', aThemes:'Choose the page theme', aMock:'Illustrated preview of SOCIAL-HUB', aTag:'All your social networks, in one place.' }
+       title:'SOCIAL-HUB – All your social media and streaming/entertainment services in one place (free app for Windows)',
+       desc:'SOCIAL-HUB is a free Windows app bringing 18 services for social media, messaging, communities, streaming and gaming into one window.',
+       aNav:'Sections', aThemes:'Choose the page theme', aMock:'Illustrated preview of SOCIAL-HUB 0.9.7', aTag:'All your social media and streaming/entertainment services in one place.' }
 };
 var lang = 'it';
 function s(k){ return S[lang][k]; }
@@ -1030,8 +1057,7 @@ function css(v){ return getComputedStyle(root).getPropertyValue(v).trim(); }
 function makeIcon(name, size){
   var img = new Image();
   img.src = ICONS[theme][name];
-  img.alt = LABEL[name] + (name === 'twitch' ? (lang === 'en' ? ' — temporarily unavailable' : ' — temporaneamente non disponibile') : '');
-  if(name === 'twitch'){ img.style.opacity = '.62'; img.title = img.alt; }
+  img.alt = LABEL[name];
   img.width = size; img.height = size;
   img.draggable = false;
   return img;
@@ -1055,14 +1081,39 @@ function fillIcons(pop){
     if(pop) d.style.animationDelay = (i*25)+'ms';
     d.appendChild(makeIcon(n,72));
     var s = document.createElement('span'); s.textContent = LABEL[n]; d.appendChild(s);
-    if(n === 'twitch'){ var label = document.createElement('small'); label.textContent = lang === 'en' ? 'Temporarily unavailable' : 'Temporaneamente non disponibile'; label.style.cssText='display:block;max-width:130px;text-align:center;line-height:1.2'; label.className = 'twitch-status'; d.appendChild(label); }
     grid.appendChild(d);
   });
 
+  renderMockIcons();
+}
+
+var mockCategory = 'all';
+var mockCategories = {
+  social:['facebook','instagram','threads','x','bluesky','mastodon','tiktok','linkedin','pinterest','snapchat'],
+  messages:['messenger','whatsapp','telegram'],
+  community:['discord','reddit'],
+  streaming:['youtube','twitch'],
+  gaming:['steam']
+};
+function renderMockIcons(){
   var mock = $('mockIcons'); mock.textContent = '';
-  ORDER.slice(0,10).forEach(function(n,i){
-    var d = document.createElement('div'); d.className = 'm2' + (i===2?' sel':'') + (pop?' pop':'');
-    d.appendChild(makeIcon(n,56)); mock.appendChild(d);
+  var items = mockCategory === 'all' ? ORDER : (mockCategories[mockCategory] || ORDER);
+  items.forEach(function(n){
+    var d = document.createElement('div'); d.className = 'm2';
+    d.appendChild(makeIcon(n,38)); mock.appendChild(d);
+  });
+  var appIcon = $('mockAppIcon');
+  appIcon.src = document.querySelector('.mock-logo').src;
+}
+function initMockCategories(){
+  document.querySelectorAll('[data-mock-cat]').forEach(function(button){
+    button.addEventListener('click',function(){
+      mockCategory = button.dataset.mockCat;
+      document.querySelectorAll('[data-mock-cat]').forEach(function(b){
+        b.setAttribute('aria-pressed',String(b===button));
+      });
+      renderMockIcons();
+    });
   });
 }
 
@@ -1122,8 +1173,8 @@ function setLang(l, silent){
   Array.prototype.forEach.call(document.querySelectorAll('.sp[data-pick="christmas"] span'), function(e){ e.textContent = s('xmas'); });
   Array.prototype.forEach.call(document.querySelectorAll('.sp[data-pick="game"] span'), function(e){ e.textContent = s('game'); });
   if(tg.dataset.typed) tg.textContent = s('tagline');           // se la scritta e' gia' comparsa, la cambio subito
-  document.querySelectorAll('.twitch-status').forEach(function(e){e.textContent = l === 'en' ? 'Temporarily unavailable' : 'Temporaneamente non disponibile';});
-  document.querySelectorAll('img[alt^="Twitch"]').forEach(function(e){e.alt = 'Twitch — ' + (l === 'en' ? 'temporarily unavailable' : 'temporaneamente non disponibile'); e.title = e.alt;});
+  var mc = document.querySelector('.mock-categories'); if(mc) mc.setAttribute('aria-label', l === 'en' ? 'Preview categories' : 'Categorie dell’anteprima');
+  var dv = $('demoVideo'); if(dv) dv.setAttribute('aria-label', l === 'en' ? 'SOCIAL-HUB demo video' : 'Video dimostrativo di SOCIAL-HUB');
   updateMotionChip();
   if(!silent){ try { history.replaceState(null, '', '?lang=' + l + location.hash); } catch(e){} }   // cosi' un ricaricamento tiene la lingua (niente cookie, niente salvato)
 }
@@ -1414,7 +1465,9 @@ function typeText(el, text, speed){
 
 function initDownload(){
   var a = $('dl');
-  if(DOWNLOAD_URL) a.href = DOWNLOAD_URL;
+  if(DOWNLOAD_URL){ a.href = DOWNLOAD_URL; a.removeAttribute('aria-disabled'); }
+  var mirror = $('dlMirror');
+  if(MIRROR_URL){ mirror.href = MIRROR_URL; mirror.removeAttribute('aria-disabled'); }
   a.addEventListener('click', function(ev){
     if(!DOWNLOAD_URL){ ev.preventDefault(); return; }
     var r = a.getBoundingClientRect();
@@ -1478,6 +1531,7 @@ function initBoot(){
 buildChips();
 buildSplashPicks();
 buildLangChips();
+initMockCategories();
 fillIcons(false);
 resize();
 window.addEventListener('resize', resize);
