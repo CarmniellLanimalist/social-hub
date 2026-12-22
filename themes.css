@@ -137,7 +137,9 @@ html[data-theme] .theme-bar{border-top:1px solid color-mix(in srgb,var(--line) 4
 .theme-bar label{font-size:.87rem;font-weight:700;color:var(--text)}
 .theme-bar select{font-family:var(--fb);font-size:.88rem;font-weight:650;color:var(--text);background:var(--soft);border:1px solid var(--line);border-radius:max(var(--rad),4px);padding:6px 12px;min-height:34px;max-width:175px}
 .theme-gallery-link{font-size:.83rem;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
-.theme-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:20px 0}
+.theme-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px;margin:20px 0}
+@media(min-width:1001px){.theme-grid{width:min(1180px,calc(100vw - 64px));margin-inline:calc((100% - min(1180px,calc(100vw - 64px)))/2)}}
+@media(max-width:1000px){.theme-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .theme-tile{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);padding:7px;overflow:hidden}
 .theme-tile.active{outline:2px solid var(--accent);outline-offset:-2px;border-color:var(--accent)}
 .theme-apply{width:100%;display:flex;flex-direction:column;align-items:stretch;text-align:left;background:none;border:0;padding:0;color:var(--text);font:inherit;cursor:pointer}
@@ -172,7 +174,7 @@ html.motion-on .hell-portal.motion-visible .project-copy h2{animation:hell-forge
 @keyframes forge-pulse{50%{box-shadow:0 0 35px #ff491a8c,0 12px 25px #000c}}
 @keyframes hell-forge-title{to{text-shadow:2px 3px #4e0d05,0 0 36px #ff5127}}
 @media(max-width:760px){html[data-theme] .nav-links{top:100%;background:var(--nav-bg);border-color:var(--line)}.theme-bar-inner{justify-content:center;gap:8px;flex-wrap:wrap}.theme-bar label,.theme-gallery-link{font-size:.78rem}.theme-bar select{max-width:136px}.theme-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}html[data-theme] .hell-portal{grid-template-columns:minmax(0,1fr);padding:20px 13px;gap:20px}.hell-portal .project-copy{padding:2px 3px 9px}.hell-portal .project-copy h2{font-size:clamp(2.35rem,11vw,3.8rem)}.hell-portal .hell-embers i:nth-child(n+11){display:none}.theme-tile-title{font-size:.95rem}.theme-enlarge{font-size:.75rem}}
-@media(max-width:360px){.theme-bar-inner{gap:6px}.theme-bar label{font-size:.73rem}.theme-gallery-link{font-size:.73rem}.theme-bar select{max-width:122px}}
+@media(max-width:360px){.theme-grid{grid-template-columns:minmax(0,1fr)}.theme-bar-inner{gap:6px}.theme-bar label{font-size:.73rem}.theme-gallery-link{font-size:.73rem}.theme-bar select{max-width:122px}}
 @media(prefers-reduced-motion:reduce){html[data-theme] .theme-canvas{display:none!important}.hell-embers{display:none!important}}
 .theme-xmas-ornament{display:none;pointer-events:none;position:fixed;inset:0;z-index:-1;overflow:hidden}
 html.motion-on[data-theme=christmas] .theme-xmas-ornament{display:block}
