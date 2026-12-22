@@ -1,0 +1,1 @@
+(()=>{try{const t=localStorage.getItem('social-hub-preview-theme');if(['neon','metal','dark','game','sweety','retro','synthwave','gameboy','horror','christmas'].includes(t))document.documentElement.dataset.theme=t;}catch{}})();

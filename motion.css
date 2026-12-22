@@ -1,0 +1,71 @@
+/* Progressive enhancement: no motion until requested/allowed by the browser. */
+.motion-toggle[hidden],.xmas-greeting[hidden]{display:none!important}
+.motion-toggle{display:inline-flex;align-items:center;gap:6px;min-height:38px;border:1px solid #3a4765;border-radius:8px;padding:7px 10px;background:#131a2d;color:#ced7ef;font:650 .78rem/1.2 inherit;font-family:inherit;font-weight:650;font-size:.78rem;white-space:nowrap;cursor:pointer}
+.motion-toggle[aria-pressed=true]{color:#a7effa;border-color:#487e9d;background:#172b3b}
+.motion-toggle:disabled{opacity:.68;cursor:default}
+.motion-symbol{font-size:1.04rem;line-height:1}.motion-state{font-size:.72rem;letter-spacing:.03em}
+.neon-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.76;display:none}
+.hero>.wrap{position:relative;z-index:1}
+html.motion-on .neon-canvas{display:block}
+.hero:before{content:"";position:absolute;z-index:0;pointer-events:none;inset:-18% -10%;background:radial-gradient(ellipse at 68% 32%,#5f2ce637 0,transparent 58%),radial-gradient(ellipse at 12% 35%,#1bd5ed28 0,transparent 50%);opacity:.48;transform:translate3d(-2%,0,0)}
+html.motion-on .hero.motion-visible:before{animation:neon-drift 13s ease-in-out infinite alternate}
+html.motion-on .nav .brand-icon{animation:brand-pulse 4s ease-in-out infinite}
+html.motion-on .hero.motion-visible h1 span{color:var(--cyan);background:linear-gradient(100deg,#6be0ef 10%,#aaceff 40%,#b4a1ff 67%,#6be0ef 95%);background-size:220% 100%;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:neon-text 8s linear infinite}
+html.motion-on .hero.motion-visible .primary{position:relative;overflow:hidden;isolation:isolate;animation:download-pulse 3.8s ease-in-out infinite}
+html.motion-on .hero.motion-visible .primary:after{content:"";position:absolute;top:0;bottom:0;width:32%;left:-55%;pointer-events:none;background:linear-gradient(90deg,transparent,#fff8,transparent);transform:skewX(-20deg);animation:button-shine 4.8s ease-in-out infinite}
+html.motion-on .hero.motion-visible .shot{animation:shot-halo 5s ease-in-out infinite}
+html.motion-on .motion-enter{animation:rise-in .58s cubic-bezier(.2,.7,.25,1) both;animation-delay:var(--reveal-delay,0ms)}
+html.motion-on .feature.motion-visible .glyph{animation:icon-bob 3.6s ease-in-out infinite;animation-delay:var(--reveal-delay,0ms)}
+html.motion-on .feature,html.motion-on .story-card,html.motion-on .wallpaper,html.motion-on .release-box{transition:transform .23s ease,border-color .23s ease,box-shadow .23s ease}
+@media(hover:hover){html.motion-on .feature:hover,html.motion-on .story-card:hover,html.motion-on .wallpaper:hover,html.motion-on .release-box:hover{transform:translateY(-4px);border-color:#6578ae;box-shadow:0 6px 25px #5544bb24}html.motion-on .btn:hover{box-shadow:0 0 24px #70bafa38}}
+.project{position:relative;isolation:isolate}
+.project:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 25% 80%,#ca431d3b,transparent 67%);opacity:.3;pointer-events:none}
+html.motion-on .project.motion-visible:after{animation:hell-glow 3.8s ease-in-out infinite alternate}
+html.motion-on .project.motion-visible h2{animation:hell-title 3.6s ease-in-out infinite alternate}
+html.motion-on .project.motion-visible img{filter:saturate(1.05);animation:hell-image 5s ease-in-out infinite alternate}
+.spark-canvas{position:fixed;inset:0;z-index:40;width:100%;height:100%;pointer-events:none}
+.xmas-art{position:relative;overflow:hidden;border-radius:10px;isolation:isolate;aspect-ratio:3/2}
+.christmas .xmas-art>img{width:100%;height:100%;object-fit:cover}
+.xmas-fx{position:absolute;inset:0;pointer-events:none;display:none}
+html.motion-on .christmas.in-season .xmas-fx{display:block}
+.xmas-fx .xmas-tree{width:30%;height:70%;position:absolute;bottom:-2%;left:0;object-fit:contain;opacity:0;filter:drop-shadow(0 1px 5px #000)}
+.xmas-fx .xmas-sleigh{width:62%;height:auto;position:absolute;top:4%;left:-80%;object-fit:contain;filter:drop-shadow(0 1px 5px #000)}
+html.motion-on .christmas.motion-visible .xmas-tree{animation:tree-dance 12s ease-in-out infinite}
+html.motion-on .christmas.motion-visible .xmas-sleigh{animation:sleigh-fly 12s linear infinite}
+.xmas-fx i{position:absolute;top:-8%;left:var(--snow-x,20%);width:4px;height:4px;background:#fff;border-radius:50%;box-shadow:0 0 4px #d4f4ff;opacity:.8}
+.xmas-fx i:nth-of-type(1){--snow-x:10%;--snow-delay:-1s}.xmas-fx i:nth-of-type(2){--snow-x:24%;--snow-delay:-4s}.xmas-fx i:nth-of-type(3){--snow-x:39%;--snow-delay:-2s}.xmas-fx i:nth-of-type(4){--snow-x:54%;--snow-delay:-6s}.xmas-fx i:nth-of-type(5){--snow-x:69%;--snow-delay:-3s}.xmas-fx i:nth-of-type(6){--snow-x:84%;--snow-delay:-5s}.xmas-fx i:nth-of-type(7){--snow-x:92%;--snow-delay:-2.8s}.xmas-fx i:nth-of-type(8){--snow-x:18%;--snow-delay:-6.3s}
+html.motion-on .christmas.motion-visible .xmas-fx i{animation:snow-fall 7s linear infinite;animation-delay:var(--snow-delay,0s)}
+.xmas-surprise{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
+.gift-button{border:1px solid #756741;border-radius:7px;color:#ffe9ad;background:#243326;font:inherit;font-size:.82rem;padding:6px 9px;min-height:34px}
+.xmas-greeting{font-weight:700;color:#fff0bb;font-size:.85rem;margin:0!important}
+html.motion-on .xmas-greeting:not([hidden]){animation:gift-reveal .5s ease-out both}
+html.motion-on .theme-image-change{animation:theme-in .4s ease-out both}
+html.motion-on dialog[open]{animation:dialog-in .22s ease-out both}
+@keyframes neon-drift{to{transform:translate3d(3%,2%,0) scale(1.03);opacity:.9}}
+@keyframes brand-pulse{50%{box-shadow:0 0 24px #91a0ff88}}
+@keyframes neon-text{to{background-position:-220% 0}}
+@keyframes download-pulse{50%{box-shadow:0 0 30px #7edbff60}}
+@keyframes button-shine{0%,62%{left:-55%}90%,100%{left:135%}}
+@keyframes shot-halo{50%{box-shadow:0 22px 65px #0008,0 0 42px #9d7eff66}}
+@keyframes rise-in{from{opacity:.58;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes icon-bob{50%{transform:translateY(-4px)}}
+@keyframes hell-glow{to{opacity:.9}}
+@keyframes hell-title{to{text-shadow:0 0 24px #ff5d3680}}
+@keyframes hell-image{to{filter:saturate(1.24) contrast(1.04)}}
+@keyframes tree-dance{0%,45%,100%{opacity:0;transform:translateY(20%) rotate(-7deg)}55%,86%{opacity:1;transform:translateY(0)}70%{transform:rotate(5deg)}}
+@keyframes sleigh-fly{0%,22%{left:-80%;transform:translateY(12%)}65%,100%{left:115%;transform:translateY(-6%)}}
+@keyframes snow-fall{to{top:110%;transform:translateX(10px)}}
+@keyframes gift-reveal{from{opacity:.45;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes theme-in{from{opacity:.55;transform:scale(.986)}to{opacity:1;transform:none}}
+@keyframes dialog-in{from{opacity:.65;transform:scale(.98)}to{opacity:1;transform:none}}
+html.motion-off{scroll-behavior:auto}html.motion-off *,html.motion-off *::before,html.motion-off *::after{animation:none!important;transition:none!important}
+html.motion-paused *,html.motion-paused *::before,html.motion-paused *::after{animation-play-state:paused!important}
+@media(max-width:1000px){.motion-label{display:none}.nav-inner{gap:12px}.nav-links{gap:12px}.motion-toggle{padding:7px 9px}}
+@media(max-width:760px){.motion-toggle{min-height:38px}.nav-right{gap:8px}.xmas-art{align-self:start}}
+@media(max-width:360px){.motion-symbol{display:none}.motion-toggle{padding:7px}.nav-inner{gap:7px}.nav-right{gap:6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.neon-canvas,.spark-canvas,.xmas-fx{display:none!important}}
+/* A restrained ambient field continues below the hero without painting a second canvas. */
+main{position:relative;isolation:isolate}
+main::before{content:"";position:fixed;inset:-12% 0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 12% 35%,#245e8b24,transparent 58%),radial-gradient(ellipse at 88% 70%,#7049aa28,transparent 54%);opacity:.7}
+html.motion-on main::before{animation:ambient-flow 15s ease-in-out infinite alternate}
+@keyframes ambient-flow{to{transform:translateY(-3%) scale(1.05);opacity:.94}}
