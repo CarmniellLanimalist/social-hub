@@ -1,8 +1,8 @@
 (()=>{
  const root=document.documentElement;
  const en=root.lang==='en';
- const keys=['neon','metal','dark','game','sweety','retro','synthwave','gameboy','horror','christmas'];
- const names=['Neon','Heavy Metal','Dark','Videogame','Sweety','Retro CRT','Synthwave','Game Boy','Horror',en?'Christmas':'Natale'];
+ const keys=['neon','metal','dark','game','sweety','retro','synthwave','gameboy','horror','christmas','amiga','biomechanical','japan','ice','steampunk'];
+ const names=['Neon','Heavy Metal','Dark','Videogame','Sweety','Retro CRT','Synthwave','Game Boy','Horror',en?'Christmas':'Natale','Amiga / Demoscene','Biomechanical','Japan','Ice','Steampunk'];
  const storage='social-hub-preview-theme';
  const select=document.getElementById('site-theme');
  const applied=document.getElementById('theme-announcement');
@@ -11,6 +11,12 @@
   const previous=root.dataset.theme;
   root.dataset.theme=key;
   if(select)select.value=key;
+  document.querySelectorAll('.service-list img').forEach(img=>{
+   if(!img.dataset.originalSrc)img.dataset.originalSrc=img.getAttribute('src');
+   const original=img.dataset.originalSrc;
+   const next=keys.indexOf(key)>=10?original.replace(/([^/]+\.png)$/i,key+'/$1'):original;
+   if(img.getAttribute('src')!==next)img.setAttribute('src',next);
+  });
   if(save)try{localStorage.setItem(storage,key)}catch{}
   document.querySelectorAll('[data-apply-theme]').forEach(button=>{
    const active=button.dataset.applyTheme===key;

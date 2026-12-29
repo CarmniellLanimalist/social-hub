@@ -68,6 +68,7 @@ function newPart(c, init){
 }
 
 function seedBg(){
+  if(window.SocialHubNewWorlds?.reset(theme,W,H,isLite())){parts=[];return;}
   var n = {neon:110, metal:80, dark:45, game:34, sweety:32, retro:70, synthwave:100, gameboy:30, horror:90, christmas:75}[theme] || 60;
   if(isLite()) n = Math.round(n*.45);
   var c = palette(); parts = [];
@@ -103,6 +104,7 @@ function drawSun(){
 
 function drawBg(t){
   bctx.clearRect(0,0,W,H);
+  if(window.SocialHubNewWorlds?.draw(bctx,t,W,H,theme))return;
   if(theme==='synthwave') drawSun();
   if(theme==='neon' || theme==='synthwave') drawGrid(t);
   var c = palette();
